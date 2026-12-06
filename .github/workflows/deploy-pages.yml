@@ -663,6 +663,11 @@ jobs:
               assert (p/'sketchbook'/f'{name}-display.webp').stat().st_size>1000
           PY
           node --check /tmp/creator-van-check.js
+          node --check _site/creator-van-living-20261206/magazine.js
+          test -s _site/creator-van-living-20261206/magazine.html
+          test -s _site/creator-van-living-20261206/magazine.css
+          test -s _site/creator-van-living-20261206/sketchbook/bicycle-display.mp4
+          test "$(find _site/creator-van-living-20261206/sketchbook -name '*-display.webp' | wc -l)" -eq 33
           cmp index.html _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
