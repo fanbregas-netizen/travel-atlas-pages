@@ -642,6 +642,28 @@ jobs:
           grep -q '<title>Footprint Map</title>' _site/footprint-map/index.html
           grep -q 'footprint-map-branded-' _site/footprint-map/sw.js
           grep -q 'private-travel-footprints-v1' _site/footprint-map/src/media/media-core.js
+      - name: Include independent Creator Van high-fidelity preview
+        run: |
+          set -euo pipefail
+          cp -R creator-van-living-20261206 _site/creator-van-living-20261206
+          test -s _site/creator-van-living-20261206/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('_site/creator-van-living-20261206')
+          h=(p/'index.html').read_text()
+          scripts=re.findall(r'<script>(.*?)</script>', h, re.S)
+          assert len(scripts)==1
+          Path('/tmp/creator-van-check.js').write_text(scripts[0])
+          for name in ['portfolio','footprint']:
+              assert (p/'media'/f'{name}-cover.mp4').stat().st_size>1000
+          for i in range(5):
+              assert (p/'media'/f'art{i}.mp4').stat().st_size>1000
+          for name in ['cars','characters','cv','objects','product']:
+              assert (p/'sketchbook'/f'{name}-display.webp').stat().st_size>1000
+          PY
+          node --check /tmp/creator-van-check.js
+          cmp index.html _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
