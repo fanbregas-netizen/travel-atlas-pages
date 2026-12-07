@@ -659,7 +659,7 @@ jobs:
               target=Path(f'/tmp/creator-van-check-{i}.js')
               target.write_text(script)
               subprocess.run(['node','--check',str(target)],check=True)
-          for src in re.findall(r'<script\\b[^>]*\\bsrc="([^"]+)"',h):
+          for src in re.findall(r'<script\b[^>]*\bsrc="([^"]+)"',h):
               if not src.startswith(('http','//')):
                   target=p/src.split('?')[0]
                   assert target.is_file(),src
