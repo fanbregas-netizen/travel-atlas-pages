@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f1efe9"><title>maybe creator van. — Living West Lake</title><link rel="stylesheet" href="paper-architecture.css?v=westlake2"><style>
+/* Folio — a single editorial sheet made out of the original projects. */
+.folio-cover{background:#eeeae2;--paper:#eeeae2}
+.folio-cover .hero-scene{padding:0;width:100%;max-width:none}
+.folio-cover .poster-stage{width:100%;height:100%;max-width:none;margin:0;overflow:hidden;isolation:isolate}
+.cover-layout{position:relative;width:min(100%,calc(100svh * .64));height:100%;margin:auto;isolation:isolate}
+.folio-cover .architecture-window{left:var(--film-l,17%);right:var(--film-r,7%);top:var(--film-t,19%);bottom:var(--film-b,12%);width:auto;max-width:none;z-index:1;transform:none;clip-path:var(--folio-clip,polygon(0 0,100% 0,100% 93%,84% 100%,0 100%,0 76%,9% 76%,9% 45%,0 45%));background:#cddcde;overflow:hidden;transition:none}
+.folio-cover .architecture-window video{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:none}
+.folio-cover .architect-title{position:absolute!important;inset:0;font:900 1px/1 Arial,Helvetica,sans-serif!important;letter-spacing:0!important;transform:none;z-index:3;pointer-events:none}
+.folio-cover .architect-title span{position:absolute;display:block;line-height:.9;white-space:nowrap;font-weight:900;letter-spacing:-.074em;color:#24241f}
+.folio-cover .architect-title span:nth-child(1){left:6%;top:7%;font-size:clamp(45px,13vw,86px)}
+.folio-cover .architect-title span:nth-child(2){left:6%;top:14%;font-size:clamp(45px,13vw,86px)}
+.folio-cover .architect-title span:nth-child(3){left:5%;bottom:10%;font-size:clamp(73px,22vw,135px);color:#24241f;letter-spacing:-.095em}
+.cover-map{position:absolute;right:3%;top:25%;width:29%;aspect-ratio:1;z-index:4;overflow:hidden;border-radius:50%;transform:translate3d(calc(var(--cover-x,0px)*.7),calc(var(--cover-y,0px)*.8 + var(--travel,0)*-10px),0);background:#49636c}
+.cover-map img{position:absolute;width:190%;height:auto;max-width:none;left:-45%;top:-53%;filter:saturate(.8);pointer-events:none}
+.cover-van{position:absolute;left:2%;bottom:22%;width:39%;z-index:5;transform:translate3d(calc(var(--cover-x,0px)*1.3),calc(var(--cover-y,0px)*1.2 + var(--travel,0)*-14px),0) rotate(-7deg);pointer-events:auto}
+.cover-van svg{display:block;width:100%;height:auto;overflow:visible}
+.cover-credit{position:absolute;left:6%;right:7%;bottom:4%;display:flex;justify-content:space-between;font:500 10px/1 Arial,sans-serif;color:#42423d;z-index:6}
+.folio-cover .start{bottom:2.5%;z-index:7}
+.cover-work{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.cover-work:focus-visible{outline:2px solid #3e514e;outline-offset:4px}
+.revealed .folio-cover .architecture-window{animation:none!important}
+body.intro-running .folio-cover .architect-title{opacity:var(--title-alpha,0)}
+body.intro-running .cover-map,body.intro-running .cover-van,body.intro-running .cover-credit,body.intro-running .folio-cover .start,body.intro-running .mast{opacity:var(--cover-alpha,0)}
+body.intro-running .cover-map{translate:0 calc((1 - var(--cover-alpha,0))*-18px)}
+body.intro-running .cover-van{translate:calc((1 - var(--cover-alpha,0))*-20px) 0}
+#intro,#intro.out{background:transparent;transform:none!important;transition:none!important;will-change:auto}
+#intro:after{display:none}
+#opening-film{position:absolute;inset:0;width:100%;height:100%;display:block}
+#skip{opacity:var(--skip-alpha,1);color:#eeeae2}
+@media(min-width:720px){.cover-layout{width:min(80%,calc(100svh*.96),900px)}.folio-cover .architecture-window{left:var(--film-l,29%);right:var(--film-r,15%);top:var(--film-t,10%);bottom:var(--film-b,7%)}.folio-cover .architect-title span:nth-child(1),.folio-cover .architect-title span:nth-child(2){font-size:clamp(58px,10svh,100px)}.folio-cover .architect-title span:nth-child(2){top:17%}.folio-cover .architect-title span:nth-child(3){font-size:clamp(95px,19svh,160px);bottom:9%}.cover-map{right:7%;top:22%;width:22%}.cover-van{left:5%;bottom:24%;width:33%}}
+@media(max-width:719px) and (max-height:700px){.folio-cover .architect-title span:nth-child(1),.folio-cover .architect-title span:nth-child(2){font-size:clamp(39px,12vw,70px)}.folio-cover .architect-title span:nth-child(3){font-size:clamp(64px,20vw,110px)}}
+@media(prefers-reduced-motion:reduce){.cover-map,.cover-van{translate:none!important;transform:none!important}}
+
+/* Isolate the new composition from legacy title and pointer rules. */
+.folio-cover .poster-stage{pointer-events:auto}
+.folio-cover .cover-work{pointer-events:auto}
+.folio-cover h1.architect-title span:last-child{position:absolute;left:5%;right:auto;top:auto;bottom:7%;z-index:auto}
+.folio-cover .architect-title span:nth-child(1),.folio-cover .architect-title span:nth-child(2){font-size:clamp(45px,14vw,88px)}
+.folio-cover .cover-van{bottom:24%;width:35%}
+.folio-cover .cover-map{width:26%}
+.folio-cover .cover-credit{bottom:2.8%;right:20%}
+.folio-cover{height:100svh!important;min-height:0!important}
+@media(min-width:720px){.folio-cover h1.architect-title span:last-child{bottom:8%}.folio-cover .architect-title span:nth-child(1),.folio-cover .architect-title span:nth-child(2){font-size:clamp(58px,10svh,100px)}.folio-cover .cover-van{width:31%}.folio-cover .cover-map{width:22%}.folio-cover .cover-credit{right:7%}}
+@media(max-width:719px) and (max-height:700px){.folio-cover .architect-title span:nth-child(1),.folio-cover .architect-title span:nth-child(2){font-size:clamp(39px,12vw,70px)}}
+
+/* Street: a printed, architectural street elevation with live projects as its occupants. */
+:root{--paper:#f2eee4;--street-grain:url('paper-grain.svg')}
+html{background:var(--paper)}
+body{background:radial-gradient(ellipse at 18% 13%,#faf6ed 0,transparent 62%),radial-gradient(ellipse at 85% 78%,#dcd7ca 0,transparent 57%),var(--paper);background-size:100% 100%,100% 100%,auto}
+body:before{opacity:.31;background-size:143px 143px;mix-blend-mode:multiply}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:8;background:repeating-linear-gradient(103deg,transparent 0 18px,#66543b05 19px,transparent 20px 39px),radial-gradient(ellipse at 45% 45%,transparent 58%,#69583d0b 100%);mix-blend-mode:multiply}
+.street-cover{background:transparent;height:100svh!important;min-height:0!important}
+.street-cover .hero-scene{padding:0}
+.street-cover .poster-stage{pointer-events:auto}
+.street-layout{width:min(100%,calc(100svh*.65),580px);height:100%;overflow:hidden;container-type:inline-size}
+.street-scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.street-cover .architecture-window{left:var(--film-l,30%);right:var(--film-r,14%);top:var(--film-t,24%);bottom:var(--film-b,31%);z-index:2;clip-path:var(--folio-clip,polygon(0 8%,91% 0,100% 4%,100% 95%,0 100%,0 100%,0 100%,0 8%,0 8%));background:#d1dfe2;box-shadow:0 7px 10px #332e2529}
+.street-cover .architecture-window video{object-position:50% 72%;object-fit:cover}
+.street-building{position:absolute;left:29%;right:12.8%;top:23%;bottom:29%;z-index:3;pointer-events:none}
+.street-building svg{width:100%;height:100%}
+.street-cover h1.architect-title{z-index:5}
+.street-cover h1.architect-title span:nth-child(1){top:5.2%;left:5.5%;font-size:17cqw;color:#24251f}
+.street-cover h1.architect-title span:nth-child(2){top:14%;left:5.3%;font-size:17cqw;color:#24251f}
+.street-cover h1.architect-title span:last-child{position:absolute;top:23.2%;bottom:auto;left:4.2%;font-size:25cqw;color:#b52d28;letter-spacing:-.105em}
+.street-cv{position:absolute;left:6.8%;top:48.5%;width:14.2%;height:15.4%;z-index:5;transform:rotate(-3deg) skewY(-13deg);background:#e9d7a7;box-shadow:2px 3px 2px #37332923;overflow:hidden}
+.poster-paste{padding:6%;width:100%;height:100%;background:linear-gradient(180deg,#ddc998,#f2ead8)}
+.poster-paste b{font:900 8cqw/.9 Arial;color:#262720;letter-spacing:-.1em}
+.poster-paste img{width:100%;height:65%;object-fit:contain;mix-blend-mode:multiply}
+.street-cover .cover-map{right:3.3%;top:45.3%;width:16%;height:18.3%;aspect-ratio:auto;border-radius:2px;background:#343c38;overflow:hidden;z-index:6;box-shadow:2px 3px 4px #332e2535;transform:translate3d(calc(var(--cover-x,0px)*.25),calc(var(--cover-y,0px)*.25),0) rotate(2deg);border:2px solid #3b423e}
+.street-cover .cover-map img{position:absolute;top:-5%;left:-20%;width:140%;height:100%;object-fit:cover;object-position:50% 43%;filter:saturate(.8)}
+.map-sign{position:absolute;bottom:0;left:0;right:0;height:23%;background:#3b423e;z-index:2;display:grid;place-items:center}
+.map-sign svg{width:22%;height:auto}
+.street-cover .cover-van{left:11%;bottom:15%;width:46%;z-index:7;transform:translate3d(calc(var(--cover-x,0px)*1.05),calc(var(--cover-y,0px)*.7),0) rotate(-4deg);filter:drop-shadow(2px 7px 3px #33352d35)}
+.street-credit{position:absolute;left:6%;bottom:6.4%;font:600 10px/1 Arial;display:flex;gap:9px;color:#30322d;z-index:8}
+.street-cover .start{bottom:1.3%;z-index:9}
+body.intro-running .street-layer{opacity:var(--cover-alpha,0)}
+body.intro-running .street-cover .architect-title{opacity:var(--title-alpha,0)}
+body.intro-running .street-cover .cover-van{translate:calc((1 - var(--cover-alpha,0))*-18px) 0}
+body.intro-running .street-cover .cover-map{translate:0 calc((1 - var(--cover-alpha,0))*-14px)}
+.street-cover .cover-work:active{scale:.975;transition:scale .2s}
+.street-about .scene{padding:clamp(34px,5svh,60px) 7% 50px!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:0}
+.street-about .portrait{width:min(100%,480px);transform:none!important}
+.street-portrait{position:relative;aspect-ratio: .78!important;max-height:62svh!important;overflow:hidden;background:#d0c4a7;isolation:isolate}
+.portrait-color{position:absolute;inset:7% 2% 7% 13%;background:#b83c32;transform:rotate(-7deg);clip-path:polygon(0 1%,94% 0,100% 97%,3% 100%)}
+.street-portrait .portrait-image{position:absolute;inset:0;overflow:hidden;background:transparent;z-index:3;clip-path:polygon(0 45%,19% 39%,26% 36%,25% 31%,20% 27%,19% 17%,24% 12%,29% 10%,34% 11%,40% 13%,44% 17%,49% 22%,48% 30%,43% 36%,50% 38%,65% 35%,78% 41%,100% 44%,100% 100%,0 100%)}
+.street-portrait .portrait-image img{width:100%;height:100%;object-fit:contain;object-position:center;filter:grayscale(1) contrast(1.17) brightness(.98)}
+.street-portrait .portrait-ink{position:absolute;inset:0;width:100%;height:100%}
+.street-portrait .portrait-lettering{position:absolute;left:3%;bottom:auto;top:1%;font:900 clamp(52px,18vw,116px)/.79 Arial;letter-spacing:-.085em;color:#272921;z-index:2;transform:rotate(-5deg)}
+.portrait-scratch{position:absolute;right:0;bottom:5%;width:34%;height:auto;z-index:4;transform:rotate(-12deg)}
+.street-about .bio{display:block;margin:18px 0 0}
+.street-about .person{font:700 16px/1.2 Arial}
+.street-about .bio p{font:400 13px/1.5 Arial,"PingFang SC",sans-serif;margin-top:6px}
+@media(min-width:720px){.street-layout{width:min(70%,calc(100svh*.71),580px)}.street-about .portrait{width:min(100%,500px)}.street-portrait .portrait-lettering{font-size:clamp(80px,9vw,116px)}}
+@media(max-height:700px) and (max-width:719px){.street-about .portrait{width:min(86%,350px)}.street-portrait{max-height:58svh!important}}
+@media(prefers-reduced-motion:reduce){.street-cover .cover-work,.street-portrait .portrait-lettering{transition:none;translate:none}}
+
+/* The West Lake model IS the street. All scene coordinates use its original 512 × 910 image. */
+.lake-cover{height:100svh!important;min-height:0!important;overflow:hidden;background:transparent}
+.lake-cover .hero-scene{padding:0;width:100%;max-width:none}
+.lake-cover .poster-stage{width:100%;height:100%;max-width:none;pointer-events:auto;margin:0;overflow:hidden}
+.lake-layout{position:relative;width:min(100%,calc(100svh * .63),640px);height:100%;margin:auto;isolation:isolate}
+.lake-world{position:absolute;left:0;right:0;bottom:3%;width:100%;aspect-ratio:512/910;max-height:97%;isolation:isolate;overflow:hidden;background:#e9ebe4;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 96%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 96%,transparent)}
+.lake-world video,.lake-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lake-world video{object-fit:contain;object-position:center;z-index:1}
+.lake-art{z-index:2;opacity:1;overflow:hidden}
+.lake-model{opacity:1}
+.lake-title{z-index:4!important;position:absolute!important;inset:0!important;margin:0!important;pointer-events:none!important;font:900 1px/1 Arial!important;transform:none!important}
+.lake-cover .lake-title span{position:absolute!important;display:block;white-space:nowrap;line-height:.84;letter-spacing:-.08em;color:#272b28;font-weight:900;left:6.4%;right:auto;bottom:auto;z-index:auto}
+.lake-cover .lake-title span:nth-child(1){top:6.3%;font-size:clamp(38px,13vw,81px);color:#282c29}
+.lake-cover .lake-title span:nth-child(2){top:13.3%;font-size:clamp(38px,13vw,81px);color:#282c29}
+.lake-cover .lake-title span:nth-child(3){top:20.8%;font-size:clamp(57px,18vw,112px);color:#b7312c;letter-spacing:-.1em}
+.lake-credit{position:absolute;z-index:5;bottom:3.8%;left:6.4%;display:flex;gap:12px;font:600 10px/1 Arial;color:#333930}
+.lake-cover .start{bottom:1%;z-index:6}
+.lake-ripple,.lake-sail,.lake-pin,.lake-character,.lake-wink{transform-box:fill-box;transform-origin:center;will-change:transform}
+.lake-ripple{animation:ripple 5s ease-in-out infinite}
+.ripple-b{animation-delay:-2.2s}
+@keyframes ripple{0%,100%{opacity:.18;transform:translateX(-3px)}50%{opacity:.65;transform:translateX(5px)}}
+.lake-sail{transform-origin:50% 95%;animation:sail-drift 7.5s ease-in-out infinite}
+@keyframes sail-drift{0%,100%{transform:translate(-7px,0) rotate(-2deg)}50%{transform:translate(10px,1px) rotate(2deg)}}
+.lake-pin{animation:lake-star 4.8s ease-in-out infinite;transform-origin:center}
+.pin-b{animation-delay:-1.5s}.pin-c{animation-delay:-3s}
+@keyframes lake-star{0%,74%,100%{transform:scale(1)}83%{transform:scale(1.32)}92%{transform:scale(.97)}}
+.lake-character{transform-origin:50% 82%;animation:lake-figure 7s ease-in-out infinite}
+.character-b{animation-delay:-3.2s;animation-duration:8.5s}
+@keyframes lake-figure{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+.lake-wink{animation:lake-mark 5.5s ease-in-out infinite;transform-origin:0 80%}
+@keyframes lake-mark{0%,74%,100%{opacity:0;transform:scale(.7)}82%,92%{opacity:.75;transform:scale(1)}}
+body.intro-running .lake-art{opacity:var(--scene-alpha,0)}
+body.intro-running .lake-cast{opacity:var(--cover-alpha,0)}
+body.intro-running .lake-title{opacity:var(--title-alpha,0)}
+body.intro-running .lake-credit,body.intro-running .lake-cover .start{opacity:var(--cover-alpha,0)}
+body.lake-paused .lake-ripple,body.lake-paused .lake-sail,body.lake-paused .lake-pin,body.lake-paused .lake-character,body.lake-paused .lake-wink{animation-play-state:paused}
+@media(min-width:720px){.lake-layout{width:min(100%,calc(100svh*.75),640px)}.lake-world{left:50%;right:auto;transform:translateX(-50%);width:auto;height:97%;max-width:100%}.lake-cover .lake-title span:nth-child(1),.lake-cover .lake-title span:nth-child(2){font-size:clamp(51px,8svh,85px)}.lake-cover .lake-title span:nth-child(3){font-size:clamp(79px,11svh,118px)}}
+@media(max-width:719px) and (max-height:700px){.lake-layout{width:min(100%,calc(100svh*.56))}.lake-cover .lake-title span:nth-child(1),.lake-cover .lake-title span:nth-child(2){font-size:clamp(33px,11vw,69px)}.lake-cover .lake-title span:nth-child(3){font-size:clamp(48px,15vw,95px)}}
+@media(prefers-reduced-motion:reduce){.lake-ripple,.lake-sail,.lake-pin,.lake-character,.lake-wink{animation:none!important}#lake-car-motion{display:none}}
+</style></head><body>
+<header class="mast"><a href="#home" class="brand visually-hidden" data-jump="home">maybe creator van.</a><button id="menu-toggle" aria-label="打开目录，上拉展开" aria-expanded="false" aria-controls="menu"><svg class="index-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M8 13l22-2M8 20l24 1M8 28l15 1'/><circle cx='32' cy='29' r='2' fill='currentColor' stroke='none'/></svg></button></header>
+<main id="book">
+<section class="hero lake-cover" id="home"><div class="scene hero-scene"><div class="poster-stage"><div class="cover-layout lake-layout">
+<div class="lake-world"><video id="hero-film" src="media/west-lake-original.mp4" poster="media/west-lake-poster.jpg" muted playsinline loop preload="auto" aria-label="西湖原创建筑动画"></video>
+<svg class="lake-art" viewBox="0 0 512 910" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="基于西湖原始建筑模型的动态原创作品拼贴">
+<defs>
+<filter id="lake-ink" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.333 -.333 -.334 0 1" result="alpha"/><feComponentTransfer in="alpha" result="ink"><feFuncA type="linear" slope="2.5" intercept="-.036"/></feComponentTransfer><feComposite in="SourceGraphic" in2="ink" operator="in"/></filter>
+<clipPath id="lake-boy"><path d="M221 243L242 230 259 218 284 215 307 223 331 219 357 237 376 260 377 303 364 327 347 340 362 367 372 410 373 434 399 439 401 447 340 454 335 484 327 518 307 527 278 523 265 506 267 463 248 451 231 445 232 437 249 421 250 383 267 346 279 333 253 323 241 311 235 282 225 271Z"/></clipPath><clipPath id="lake-girl"><path d="M557 274L567 240 599 220 623 225 645 240 665 229 686 210 717 211 735 198 763 195 771 215 751 232 787 256 803 279 799 306 782 325 769 355 748 365 746 390 761 422 789 436 789 447 746 451 750 477 746 502 737 518 704 520 683 506 674 479 676 454 646 448 629 435 636 407 651 372 655 354 628 348 604 331 578 341 561 323 569 302Z"/></clipPath>
+<clipPath id="lake-car"><path d="M47 274Q50 240 77 218L115 199 155 168Q199 141 249 147L312 153Q357 158 382 184L410 211Q428 230 424 267L407 295 391 308 375 309 363 286 337 300 309 313 299 353 280 374 260 375 244 353 232 330 183 340 127 337 83 321 53 304Z"/></clipPath>
+<clipPath id="lake-fan"><path d="M298 213Q309 165 351 140L387 126 395 84 399 85 399 126Q455 121 484 161L508 203 511 215 482 232 420 255 414 368 407 387 384 389 380 366 382 252 339 235Z"/></clipPath>
+<clipPath id="lake-water"><path d="M0 205Q104 214 181 190T326 197Q399 230 512 236V464Q391 468 270 419T0 345Z"/><path d="M0 204H512V254H0Z"/></clipPath>
+<linearGradient id="lake-shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4f1e9" stop-opacity=".93"/><stop offset=".52" stop-color="#f4f1e9" stop-opacity=".12"/><stop offset="1" stop-color="#f4f1e9" stop-opacity="0"/></linearGradient>
+<radialGradient id="lake-contact"><stop stop-color="#34474a" stop-opacity=".32"/><stop offset="1" stop-color="#34474a" stop-opacity="0"/></radialGradient>
+<path id="shore-route" d="M-24 352Q47 379 119 398T255 440Q370 485 526 480"/>
+<path id="traffic-route" d="M-70 365Q44 400 121 412T258 457Q373 494 583 492"/>
+<g id="tiny-star"><path d="M0-8L2-2L8 0L2 2L0 8L-2 2L-8 0L-2-2Z" fill="#e2b742" stroke="#63562e" stroke-width=".65"/></g>
+</defs>
+<image href="media/west-lake-poster.jpg" width="512" height="910" class="lake-model"/>
+<rect width="512" height="234" fill="url(#lake-shade)"/>
+<!-- Quiet moving reflections, confined to the lake in the original render. -->
+<g class="lake-cast" clip-path="url(#lake-water)" fill="none" stroke="#f9fcfb" stroke-width="1.15" stroke-linecap="round">
+<path class="lake-ripple ripple-a" d="M28 252Q60 250 85 252M156 264Q179 262 202 264M326 268Q363 265 392 268M424 311Q450 308 477 311"/>
+<path class="lake-ripple ripple-b" d="M52 303Q83 301 111 303M125 327Q147 325 171 327M275 360Q312 357 344 360M363 390Q389 388 413 390"/>
+</g>
+<!-- A small surreal sail made from the designer's original folding-fan drawing. -->
+<g transform="translate(151 267)" class="lake-cast">
+<ellipse cx="0" cy="25" rx="40" ry="8" fill="url(#lake-contact)"/>
+<g class="lake-sail"><path d="M-37 14Q-10 28 33 15L22 25Q-9 32-27 25Z" fill="#bc4435" stroke="#473b33" stroke-width="1.3"/><svg x="-28" y="-71" width="56" height="91" viewBox="287 79 230 314" overflow="visible"><image href="sketchbook/objects-display.webp" width="600" height="850" clip-path="url(#lake-fan)"/></svg><path d="M-37 28Q-11 33 29 28" fill="none" stroke="#f5fbfa" stroke-width="1.4" opacity=".7"/></g>
+</g>
+<!-- The route follows the actual shoreline, not an invented new street. -->
+<g class="lake-cast"><use href="#shore-route" fill="none" stroke="#776b46" stroke-width="1.2" stroke-dasharray="2.5 7" opacity=".65"/>
+<g transform="translate(71 385)"><use href="#tiny-star" class="lake-pin pin-a"/></g><g transform="translate(244 437)"><use href="#tiny-star" class="lake-pin pin-b"/></g><g transform="translate(435 476)"><use href="#tiny-star" class="lake-pin pin-c"/></g></g>
+<!-- Blue hand-rendered car, riding the existing lakeside road. -->
+<g class="lake-cast" aria-hidden="true"><g id="lake-car-motion" opacity="0"><ellipse cx="0" cy="7" rx="34" ry="7" fill="url(#lake-contact)"/><svg x="-32" y="-31" width="64" height="40" viewBox="45 143 385 238"><image href="sketchbook/cars-display.webp" width="600" height="850" clip-path="url(#lake-car)"/></svg><animateMotion dur="18s" repeatCount="indefinite" rotate="auto"><mpath href="#traffic-route"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.87;1" dur="18s" repeatCount="indefinite"/></g></g>
+<!-- The oversized pair sit directly on two of the original model's roof slabs. -->
+<g transform="translate(53 447)" class="lake-cast"><ellipse cx="40" cy="69" rx="49" ry="11" fill="url(#lake-contact)"/><g class="lake-character character-a"><svg x="-13" y="-94" width="106" height="177" viewBox="221 215 181 315" overflow="visible"><path d="M221 215H402V530H221Z" fill="#f4f1e9" clip-path="url(#lake-boy)"/><image href="sketchbook/characters-display.webp" width="1000" height="667" clip-path="url(#lake-boy)" filter="url(#lake-ink)"/></svg></g></g>
+<g transform="translate(406 502)" class="lake-cast"><ellipse cx="32" cy="30" rx="56" ry="11" fill="url(#lake-contact)"/><g class="lake-character character-b"><svg x="-25" y="-131" width="133" height="178" viewBox="550 186 258 345" overflow="visible"><path d="M550 186H808V531H550Z" fill="#f4f1e9" clip-path="url(#lake-girl)"/><image href="sketchbook/characters-display.webp" width="1000" height="667" clip-path="url(#lake-girl)" filter="url(#lake-ink)"/></svg></g></g>
+<!-- A few tiny paper marks connect the original red architectural path to the surrounding world. -->
+<g class="lake-cast" fill="none" stroke="#b5352d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M183 794Q201 810 221 802L231 796"/><path d="M226 791L233 796L229 803"/><path d="M333 535Q353 526 366 530" stroke-dasharray="2 5" opacity=".8"/></g>
+<g class="lake-cast" transform="translate(270 746)"><g class="lake-wink"><path d="M0 0l-4-11M9-3l4-10M17 3l10-4" stroke="#c84134" stroke-width="1.6" stroke-linecap="round"/></g></g>
+</svg></div>
+<h1 class="architect-title lake-title"><span>maybe</span><span>creator</span><span>van.</span></h1>
+<div class="lake-credit" aria-hidden="true"><span>樊江</span><span>2026 —</span></div>
+</div></div><a class="start" href="#cv" data-jump="cv" aria-label="开始浏览"><span></span></a></div></section>
+<section class="chapter cv" id="cv" data-chapter="0" aria-label="CV"><div class="scene">
+<h2>CV<span>.</span></h2><a class="work" href="cv.html" target="_blank" rel="noopener" aria-label="打开 CV"><div class="surface"><div class="unit"><img src="media/art0.svg" alt="CV 作品预览"><video src="media/art0.mp4" muted playsinline loop preload="metadata" poster="media/art0.svg" aria-hidden="true"></video></div></div></a>
+</div></section>
+<section class="chapter portfolio" id="portfolio" data-chapter="1" aria-label="Online Portfolio"><div class="scene">
+<h2><span class="line">Online</span><span class="line">Portfolio.</span></h2><a class="work" href="https://online-porfolio.netlify.app/" target="_blank" rel="noopener" aria-label="打开 Online Portfolio"><div class="surface"><div class="unit"><img src="media/portfolio-cover-poster.webp" alt="Online Portfolio 作品预览"><video src="media/portfolio-cover.mp4" muted playsinline loop preload="metadata" poster="media/portfolio-cover-poster.webp" aria-hidden="true"></video></div></div></a>
+</div></section>
+<section class="chapter map" id="map" data-chapter="2" aria-label="Footprint Map"><div class="scene">
+<h2><span class="line">Footprint</span><span class="line">Map.</span></h2><a class="work" href="https://fanbregas-netizen.github.io/travel-atlas-pages/v5-poi-zh-20261121/" target="_blank" rel="noopener" aria-label="打开 Footprint Map"><div class="surface"><div class="unit"><img src="media/footprint-flow.webp" alt="Footprint Map 作品预览"><video src="media/footprint-cover.mp4#t=4.5" muted playsinline loop preload="metadata" poster="media/footprint-flow.webp" aria-hidden="true"></video></div></div></a>
+</div></section>
+<section class="chapter sketch" id="sketch" data-chapter="3" aria-label="Sketchbook"><div class="scene">
+<h2>Sketchbook<span>.</span></h2><a class="work" href="sketchbook.html" target="_blank" rel="noopener" aria-label="打开 Sketchbook"><div class="surface"><div class="unit"><img src="sketchbook/bicycle.jpg" alt="Sketchbook 原创骑行动画预览"><video src="sketchbook/bicycle-display.mp4" muted playsinline loop preload="metadata" poster="sketchbook/bicycle.jpg" aria-hidden="true"></video></div></div></a>
+</div></section>
+<section class="chapter about street-about" id="about" data-chapter="4" aria-label="About"><div class="scene"><h2 class="visually-hidden">About.</h2><a class="work portrait" href="street-about.html" target="_blank" rel="noopener" aria-label="打开个人介绍"><div class="portrait-composition street-portrait"><div class="portrait-color" aria-hidden="true"></div><div class="portrait-lettering" aria-hidden="true">Fan<br>Jiang.</div><div class="portrait-image"><img src="media/about-guitar.webp" alt="樊江弹吉他的生活摄影" draggable="false"><svg class="portrait-ink" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="#e6ce48" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M269 267Q264 224 309 215Q352 206 370 244Q385 284 346 313Q307 334 281 301Q269 286 269 267Z"/><path d="M372 239Q380 194 419 191Q463 192 478 230Q485 267 452 284Q410 302 384 273Q372 256 372 239Z"/><path d="M365 251Q373 244 378 245M270 270L231 297M476 229L490 223"/></g><g fill="none" stroke="#e6ce48" stroke-width="5" stroke-linecap="round"><path d="M607 475Q633 443 666 460M626 490Q659 477 679 500M710 537l18-19"/></g></svg></div><svg class="portrait-scratch" viewBox="0 0 100 100" aria-hidden="true"><path d="M9 63Q31 32 63 30M15 76Q47 47 84 45M34 81L88 59" fill="none" stroke="#e7c94b" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="bio"><div class="person"><span>樊江 / Fan Jiang</span></div><p>建筑室内与跨媒介创意设计师</p></div></a></div></section>
+<footer><span>2026 —</span><a href="#home" data-jump="home">Back to cover</a></footer>
+</main>
+<div id="menu-shade" hidden aria-hidden="true"></div><nav id="menu" hidden aria-label="作品目录" aria-modal="true" role="dialog"><div class="sheet-handle" id="sheet-handle" role="button" tabindex="0" aria-label="下拉关闭目录"><i></i></div><div class="menu-top"><span></span><button id="menu-close" aria-label="关闭目录">×</button></div><div class="menu-list"><a href="#home" data-jump="home" aria-label="Home"><svg class="menu-symbol" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M8 31V12l12 9 12-9v19M12 32h16'/><circle cx='32' cy='12' r='2' fill='currentColor' stroke='none'/></svg><span>Home</span></a><a href="#cv" data-jump="cv" aria-label="CV"><svg class="menu-symbol" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M12 7l20 4-4 23-20-4zM15 15l12 2M14 20l10 2M13 25l7 1'/></svg><span>CV</span></a><a href="#portfolio" data-jump="portfolio" aria-label="Online Portfolio"><svg class="menu-symbol" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M7 31V12l15-7 12 9v18H7zM22 5v17l12 10M7 12l15 10M16 31V20'/></svg><span>Online Portfolio</span></a><a href="#map" data-jump="map" aria-label="Footprint Map"><svg class="menu-symbol" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M9 31c4-12 8 3 14-8s7-3 9-13' stroke-dasharray='2 4'/><path d='M9 23l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM32 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/></svg><span>Footprint Map</span></a><a href="#sketch" data-jump="sketch" aria-label="Sketchbook"><svg class="menu-symbol" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M8 9l22-3 4 25-22 4zM9 29c5-9 9-13 16-13M14 27l10-4M23 13l8-9 4 4-8 9-4 1z'/></svg><span>Sketchbook</span></a><a href="#about" data-jump="about" aria-label="About"><svg class="menu-symbol" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 20l4-3m26 0 4 3M17 20q3-3 6 0'/><ellipse cx='11.5' cy='22' rx='7' ry='8' transform='rotate(-9 11.5 22)'/><ellipse cx='28.5' cy='21' rx='7' ry='8' transform='rotate(9 28.5 21)'/></svg><span>About</span></a></div></nav>
+<div id="intro" hidden aria-label="开幕动画"><canvas id="opening-film" aria-hidden="true"></canvas><button id="skip" aria-label="跳过开幕">Skip</button></div><script>(()=>{'use strict';
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const menu=q('#menu'),toggle=q('#menu-toggle'),book=q('#book'),mast=q('.mast'),intro=q('#intro');let menuOpen=false,introRunning=false;const state=[];
+function play(v,on){if(!v)return;if(on&&!document.hidden)v.play().catch(()=>{});else v.pause()}
+function ready(u){const v=u.querySelector('video');if(!v)return;v.muted=true;v.playsInline=true;const ok=()=>{if(v.readyState>=2&&!v.seeking&&(!v.closest('.map')||v.currentTime>=3))u.classList.add('ready')};if(v.closest('.map')){v.loop=false;v.addEventListener('loadedmetadata',()=>{if(Number.isFinite(v.duration)&&v.duration>7&&v.currentTime<3)v.currentTime=4.5},{once:true});v.addEventListener('timeupdate',()=>{if(!v.seeking&&v.currentTime>=Math.min(14,v.duration-.15))v.currentTime=4.5});v.addEventListener('ended',()=>{v.currentTime=4.5;play(v,true)})}v.addEventListener('seeked',ok);v.addEventListener('loadeddata',ok);v.addEventListener('playing',ok);v.addEventListener('error',()=>u.classList.remove('ready'));ok()}
+const library=['bicycle','characters','cars','product','objects','cv','map-stars','archive-05','archive-09','archive-17','archive-21'].map(n=>n==='bicycle'?['sketchbook/bicycle.jpg','sketchbook/bicycle-display.mp4']:['sketchbook/'+n+'-display.webp','']);
+const cv=Array.from({length:5},(_,i)=>['media/art'+i+'.svg','media/art'+i+'.mp4']);
+function stop(st){clearTimeout(st.timer);st.timer=0;st.anim.forEach(a=>a.pause());st.surface.querySelectorAll('video').forEach(v=>play(v,false))}
+function active(st){return st.visible&&!st.held&&!menuOpen&&!introRunning&&!document.hidden}
+function resume(st){if(!active(st))return;st.anim.forEach(a=>a.play());st.surface.querySelectorAll('video').forEach(v=>play(v,true));if(!reduce&&st.items.length>1&&!st.anim.length&&!st.loading&&!st.timer){const v=st.surface.querySelector('.unit video');const dwell=v&&st.card.closest('.cv')?Math.min(4200,Math.max(2400,(Number.isFinite(v.duration)?v.duration:3)*1000)):v?2600:1800;st.timer=setTimeout(()=>{st.timer=0;cycle(st)},dwell)}}
+async function cycle(st){if(!active(st)||st.loading)return;st.loading=true;const next=(st.index+1)%st.items.length,[poster,video]=st.items[next],u=document.createElement('div'),im=document.createElement('img');u.className='unit';im.src=poster;im.alt='Original work';u.append(im);if(video){const v=document.createElement('video');v.src=video;v.poster=poster;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=true;v.preload='metadata';u.append(v);ready(u)}try{await im.decode()}catch{st.loading=false;st.index=next;resume(st);return}st.loading=false;if(!active(st))return;const old=st.surface.firstElementChild;st.surface.append(u);const opts={duration:650,easing:'cubic-bezier(.2,.83,.26,1.08)',fill:'both'};const a=u.animate([{transform:'translateX(100%) scale(.985)'},{transform:'translateX(-1.4%) scale(1)',offset:.86},{transform:'translateX(0) scale(1)'}],opts),b=old.animate([{transform:'translateX(0)'},{transform:'translateX(-100%) scale(.985)'}],opts);st.anim=[a,b];play(u.querySelector('video'),true);a.onfinish=()=>{play(old.querySelector('video'),false);old.remove();a.cancel();b.cancel();st.index=next;st.anim=[];resume(st)}}
+all('.chapter .work').forEach((card,i)=>{const surface=card.querySelector('.surface');let st=null;if(surface){const first=surface.querySelector('.unit');ready(first);st={card,surface,items:i===0?cv:i===3?library:[],index:0,timer:0,anim:[],loading:false,visible:false,held:false};state.push(st)}
+let press=null,block=0;function bend(e){const r=card.getBoundingClientRect();card.style.setProperty('--press-x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%');card.style.setProperty('--press-y',Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+'%');card.style.setProperty('--rx',Math.max(-6,Math.min(6,(.5-(e.clientY-r.top)/r.height)*12))+'deg');card.style.setProperty('--ry',Math.max(-7,Math.min(7,((e.clientX-r.left)/r.width-.5)*14))+'deg')}function end(e){if(!press)return;if(performance.now()-press.t>250||press.moved||e.type==='pointercancel')block=performance.now()+500;press=null;card.classList.remove('held');card.style.removeProperty('--rx');card.style.removeProperty('--ry');if(st){st.held=false;resume(st)}}card.addEventListener('pointerdown',e=>{if(e.button!==0)return;press={t:performance.now(),x:e.clientX,y:e.clientY,moved:false};card.classList.add('held');bend(e);if(st){st.held=true;stop(st)}});card.addEventListener('pointermove',e=>{if(!press)return;if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)press.moved=true;bend(e)});for(const event of ['pointerup','pointercancel','pointerleave'])card.addEventListener(event,end);card.addEventListener('click',e=>{if(performance.now()<block){e.preventDefault();return}try{sessionStorage.setItem('paper-architecture-position',String(scrollY))}catch{}})});
+const observer=new IntersectionObserver(es=>{for(const e of es){const st=state.find(s=>s.card===e.target);if(!st)continue;st.visible=e.intersectionRatio>.35;if(active(st))resume(st);else stop(st)}},{threshold:[0,.35,.75]});state.forEach(st=>observer.observe(st.card));
+function refresh(){state.forEach(st=>active(st)?resume(st):stop(st))}
+
+const shade=q('#menu-shade'),handle=q('#sheet-handle');let menuTimer=0,drag=null,blockMenuClick=0;
+function sheetHeight(){return menu.getBoundingClientRect().height||innerHeight*.56}
+function setOffset(y){menu.style.setProperty('--sheet-y',y+'px');shade.style.setProperty('--shade',String(.24*Math.max(0,Math.min(1,1-y/sheetHeight()))))}
+function showSheet(){clearTimeout(menuTimer);menu.hidden=false;shade.hidden=false;document.body.classList.add('sheet-visible');book.inert=true;document.body.style.overflow='hidden';menu.getBoundingClientRect();menu.classList.add('open');menuOpen=true;toggle.setAttribute('aria-expanded','true');refresh();filmSync()}
+function settle(on){clearTimeout(menuTimer);menu.classList.remove('dragging');shade.classList.remove('dragging');if(on){showSheet();setOffset(0);q('#menu-close').focus({preventScroll:true})}else{menuOpen=false;toggle.setAttribute('aria-expanded','false');setOffset(sheetHeight()+12);menuTimer=setTimeout(()=>{menu.hidden=true;shade.hidden=true;menu.classList.remove('open');document.body.classList.remove('sheet-visible');book.inert=false;document.body.style.overflow='';toggle.focus({preventScroll:true});refresh();filmSync()},reduce?0:570)}}
+function setMenu(on){if(on){if(menuOpen)return;menu.hidden=false;shade.hidden=false;menu.style.setProperty('--sheet-y',(sheetHeight()+12)+'px');shade.style.setProperty('--shade','0');menu.getBoundingClientRect();settle(true)}else if(menuOpen)settle(false)}
+function dragStart(ev,fromOpen){if(ev.button!==0||introRunning||drag)return;const el=ev.currentTarget;drag={id:ev.pointerId,y:ev.clientY,lastY:ev.clientY,t:performance.now(),v:0,fromOpen,started:false,el};el.setPointerCapture?.(ev.pointerId)}
+function dragMove(ev){if(!drag||ev.pointerId!==drag.id)return;const delta=ev.clientY-drag.y,now=performance.now();drag.v=(ev.clientY-drag.lastY)/Math.max(8,now-drag.t);drag.lastY=ev.clientY;drag.t=now;if(!drag.started&&Math.abs(delta)>7){if(!drag.fromOpen&&delta>0)return;drag.started=true;if(!drag.fromOpen){menu.hidden=false;shade.hidden=false;showSheet()}menu.classList.add('dragging');shade.classList.add('dragging')}if(!drag.started)return;const H=sheetHeight(),raw=(drag.fromOpen?0:H)+delta;setOffset(raw<0?raw*.18:raw>H?H+(raw-H)*.18:raw)}
+function dragEnd(ev){if(!drag||ev.pointerId!==drag.id)return;const a=drag;drag=null;if(!a.started)return;blockMenuClick=performance.now()+450;const dy=ev.clientY-a.y;const on=ev.type==='pointercancel'?a.fromOpen:(a.fromOpen?!(dy>sheetHeight()*.27||a.v>.45&&dy>20):dy<-sheetHeight()*.22||a.v<-.4&&dy<-20);settle(on)}
+for(const [el,fromOpen] of [[toggle,false],[handle,true]]){el.addEventListener('pointerdown',e=>dragStart(e,fromOpen));el.addEventListener('pointermove',dragMove);el.addEventListener('pointerup',dragEnd);el.addEventListener('pointercancel',dragEnd)}
+toggle.onclick=()=>{if(performance.now()>=blockMenuClick)setMenu(!menuOpen)};
+handle.onclick=()=>{if(performance.now()>=blockMenuClick)setMenu(false)};handle.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setMenu(false)}};
+q('#menu-close').onclick=()=>setMenu(false);shade.onclick=()=>setMenu(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)setMenu(false)});
+all('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const jump=()=>document.getElementById(a.dataset.jump).scrollIntoView({behavior:reduce?'instant':'smooth',block:'start'});if(menuOpen){setMenu(false);setTimeout(jump,reduce?10:580)}else jump()}));
+document.addEventListener('visibilitychange',refresh);window.addEventListener('pageshow',refresh);document.addEventListener('contextmenu',e=>{if(e.target.closest('.work,img,video'))e.preventDefault()});
+const scenes=all('.hero,.chapter');let raf=0;function paint(){raf=0;const h=innerHeight;let nearest=null,dist=Infinity;for(const s of scenes){const y=s.getBoundingClientRect().top/h;const p=Math.max(-1,Math.min(1,y));s.style.setProperty('--travel',reduce?0:p);if(Math.abs(y)<dist){dist=Math.abs(y);nearest=s.id}}all('#menu [data-jump]').forEach(a=>a.setAttribute('aria-current',String(a.dataset.jump===nearest)))}addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(paint)},{passive:true});addEventListener('resize',paint);paint();
+
+
+const film=q('#hero-film'),canvas=q('#opening-film'),ctx=canvas.getContext('2d'),stage=q('.lake-layout'),root=document.documentElement;
+let heroVisible=true,finished=false,exiting=false,openingRaf=0,start=0,exitStart=0,timer=0,deadline=0,geo=[];
+const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+function filmSync(){const active=heroVisible&&!document.hidden&&!menuOpen&&!reduce;const svg=q('.lake-art');document.body.classList.toggle('lake-paused',!active);try{active?svg.unpauseAnimations():svg.pauseAnimations()}catch{}if(active&&introRunning)film.play().catch(()=>{});else film.pause()}
+new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;filmSync()},{threshold:.05}).observe(q('#home'));document.addEventListener('visibilitychange',filmSync);
+const from=[[0,0],[100,0],[100,0],[100,100],[0,100],[0,100],[0,100],[0,0],[0,0]],to=[[0,8],[91,0],[100,4],[100,95],[0,100],[0,100],[0,100],[0,8],[0,8]];
+function sizeCanvas(){const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);geo=all('.architect-title span').map(el=>{const r=el.getBoundingClientRect(),f=getComputedStyle(el);return {x:r.left,y:r.top,h:r.height,text:el.textContent,size:parseFloat(f.fontSize),letter:parseFloat(f.letterSpacing)||0}})}
+function glyphs(){ctx.textBaseline='alphabetic';for(const r of geo){ctx.font='900 '+r.size+'px Arial';const m=ctx.measureText(r.text),asc=m.actualBoundingBoxAscent||r.size*.73,desc=m.actualBoundingBoxDescent||0;let x=r.x,y=r.y+(r.h+asc-desc)/2;for(const ch of r.text){ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width+r.letter}}}
+function pose(p){const s=root.style;s.setProperty('--scene-alpha',smooth((p-.1)/.7).toFixed(3));s.setProperty('--title-alpha',smooth((p-.31)/.56).toFixed(3));s.setProperty('--cover-alpha',smooth((p-.4)/.55).toFixed(3));s.setProperty('--skip-alpha',(1-smooth(p/.45)).toFixed(3))}
+function draw(now){if(finished)return;const w=innerWidth,h=innerHeight,d=canvas.width/w,t=now-start,p=exiting?clamp((now-exitStart)/1100):0,aperture=smooth((t-180)/480);pose(p);ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1-smooth((p-.12)/.76);ctx.fillStyle='#24241f';ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=aperture*(1-smooth(p/.65));glyphs();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=(1-aperture)*(1-smooth(p/.32));ctx.fillStyle='#eeeae2';glyphs();ctx.globalAlpha=1;if(p>=1){finish();return}openingRaf=requestAnimationFrame(draw)}
+function finish(){if(finished)return;finished=true;clearTimeout(timer);clearTimeout(deadline);cancelAnimationFrame(openingRaf);intro.hidden=true;introRunning=false;document.body.classList.remove('intro-running');document.body.classList.add('revealed');for(const k of ['--scene-alpha','--title-alpha','--cover-alpha','--skip-alpha'])root.style.removeProperty(k);book.inert=false;mast.inert=false;root.dataset.intro='done';try{sessionStorage.setItem('living-westlake-seen','1')}catch{}refresh();filmSync()}
+function exit(){if(exiting||finished)return;exiting=true;exitStart=performance.now();root.dataset.intro='out';clearTimeout(timer);deadline=setTimeout(finish,1400)}
+function startIntro(){introRunning=true;intro.hidden=false;book.inert=true;mast.inert=true;document.body.classList.add('intro-running');pose(0);sizeCanvas();start=performance.now();root.dataset.intro='type';filmSync();openingRaf=requestAnimationFrame(draw);timer=setTimeout(exit,1100)}
+addEventListener('resize',()=>{if(introRunning)sizeCanvas()});q('#skip').onclick=exit;let down=null;intro.addEventListener('pointerdown',e=>{down=e.clientY});intro.addEventListener('pointerup',e=>{if(down!==null&&Math.abs(e.clientY-down)>30)exit();down=null});intro.addEventListener('pointercancel',()=>{down=null});
+if(!reduce){let tx=0,ty=0,x=0,y=0,vx=0,vy=0,frame=0,press=null;function tick(){frame=0;vx=(vx+(tx-x)*.14)*.73;vy=(vy+(ty-y)*.14)*.73;x+=vx;y+=vy;stage.style.setProperty('--cover-x',x.toFixed(2)+'px');stage.style.setProperty('--cover-y',y.toFixed(2)+'px');if(Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(vx)+Math.abs(vy)>.06)frame=requestAnimationFrame(tick)}function move(nx,ny){tx=Math.max(-8,Math.min(8,nx));ty=Math.max(-8,Math.min(8,ny));if(!frame)frame=requestAnimationFrame(tick)}stage.addEventListener('pointerdown',e=>{if(!introRunning&&!menuOpen)press={id:e.pointerId,x:e.clientX,y:e.clientY}},{passive:true});stage.addEventListener('pointermove',e=>{if(press?.id===e.pointerId)move((e.clientX-press.x)*.06,(e.clientY-press.y)*.06)},{passive:true});for(const ev of ['pointerup','pointercancel','pointerleave'])stage.addEventListener(ev,()=>{press=null;move(0,0)},{passive:true})}
+let seen=false;try{seen=sessionStorage.getItem('living-westlake-seen')==='1'}catch{}if(new URLSearchParams(location.search).has('intro'))seen=false;if(!reduce&&!seen){scrollTo(0,0);startIntro()}else{finish();try{const nav=performance.getEntriesByType('navigation')[0],pos=sessionStorage.getItem('paper-architecture-position');if(nav?.type==='back_forward'&&pos!==null)requestAnimationFrame(()=>scrollTo(0,Number(pos)||0))}catch{}}
+root.dataset.ready='true';
+})();</script></body></html>
