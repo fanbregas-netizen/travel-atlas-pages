@@ -1,0 +1,25 @@
+name: Creator Van isolated handoff review QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'creator-van-living-20261206/*handoff*'
+      - '.github/workflows/creator-van-handoff-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - run: |
+          node --check creator-van-living-20261206/opening-handoff-polish-20261208.js
+          python3 -m http.server 8765 >/tmp/handoff-server.log 2>&1 &
+          node creator-van-living-20261206/qa-handoff-review.cjs
