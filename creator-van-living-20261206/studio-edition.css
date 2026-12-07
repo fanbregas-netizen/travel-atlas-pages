@@ -53,3 +53,29 @@ body.intro-running .hero-heading,body.intro-running .mast,body.intro-running .st
 @media(min-width:720px){.hero-scene{display:grid;grid-template-columns:41% 59%;align-items:center;align-content:center;padding:70px 6% 50px}.hero .hero-heading h1{font-size:clamp(84px,min(12vw,17vh),150px)}.hero-art{width:110%;height:calc(100svh - 110px);margin:0 0 0 -9%;}.hero-heading p{margin-top:22px}.intro-type{font-size:clamp(85px,min(14vw,18vh),180px)}.intro-composition{width:min(70%,700px)}.cv .work{left:26%;width:63%;top:29%}.portfolio .work{left:24%;width:68%;top:28%}.map .work{left:53%;width:25%;top:17%;max-height:68%}.sketch .work{left:48%;width:40%;top:16%;height:66%}.about .scene{padding:7%;gap:5%}}
 @media(max-width:719px) and (max-height:700px){.hero-scene{padding-top:65px;padding-bottom:47px}.hero .hero-heading h1{font-size:clamp(56px,16.5vw,85px)}.hero-heading p{margin-top:12px}.hero-art{margin-top:-20px}.about .scene{padding:58px 7% 35px;gap:15px}.portrait>img{max-height:43svh}}
 @media(prefers-reduced-motion:reduce){.hero-art,.intro-composition{animation:none!important}}
+
+/* Visual review corrections, based on the rendered mobile frame. */
+#intro{display:flex;align-items:center;justify-content:center;background:#141513}
+.intro-composition{width:min(84%,760px);margin:0;transform-origin:49% 50%}
+.intro-type{font-size:clamp(70px,22vw,170px);line-height:.79;letter-spacing:-.09em}
+.intro-type span:after{background-image:url('studio-collage.svg?v=2');background-size:120% auto;filter:saturate(1.23) contrast(1.1);background-position:48% 42%}
+.intro-type span:nth-child(2):after{background-position:52% 52%}
+.intro-type span:nth-child(3):after{background-position:20% 65%}
+#intro.aperture .intro-type span{color:#f3f0e8}
+#intro.aperture .intro-type span:after{opacity:1}
+body.intro-running .hero h1{visibility:visible}
+.hero-scene{padding-top:clamp(67px,9.2svh,92px)}
+.hero .hero-heading h1{font-size:clamp(67px,22.2vw,130px);line-height:.77}
+.hero-heading p{margin-top:15px}
+.hero-art{position:absolute;inset:35% -4% 7%;width:auto;height:auto;margin:0;display:block}
+.hero-art img{height:100%;width:100%;object-fit:contain;object-position:center center}
+.hero-art{animation:art-rest .8s cubic-bezier(.2,.78,.24,1) both;animation-play-state:paused}
+body.revealed .hero-art{animation-play-state:running}
+.chapter .description{top:66%;bottom:auto}
+.map .description{top:77%}.sketch .description{top:83%}
+.portfolio h2,.map h2{font-size:clamp(46px,13.8vw,110px)}
+.sketch .scene{background:var(--paper)}
+.sketch .surface,.sketch .unit{background:transparent}
+.about .scene{justify-content:center;gap:17px}.about h2{letter-spacing:-.04em}.bio p{margin-top:9px;font-size:13px}
+@media(min-width:720px){.hero-scene{padding:70px 6% 50px}.hero .hero-heading h1{font-size:clamp(84px,min(12vw,17vh),155px)}.hero-art{position:relative;inset:auto;width:110%;height:calc(100svh - 110px);margin:0 0 0 -9%}.intro-type{font-size:clamp(90px,min(14vw,20vh),180px)}.chapter .description{top:auto;bottom:9%}.portfolio h2,.map h2{font-size:clamp(65px,9vw,115px)}}
+@media(max-width:719px) and (max-height:700px){.hero-scene{padding-top:64px}.hero .hero-heading h1{font-size:clamp(62px,19.3vw,85px)}.hero-heading p{margin-top:12px}.hero-art{inset:37% -3% 7%}.intro-type{font-size:clamp(66px,21vw,100px)}.chapter .description{top:70%}.map .description{top:79%}.sketch .description{top:84%}}
