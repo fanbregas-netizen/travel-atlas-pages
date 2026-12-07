@@ -1,0 +1,45 @@
+name: Creator Van Seamless visual QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'creator-van-living-20261206/kinetic-seamless*'
+      - 'creator-van-living-20261206/qa-kinetic-seamless.cjs'
+      - '.github/workflows/creator-van-kinetic-seamless.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - run: |
+          mkdir -p review
+          python3 -m http.server 8765 >/tmp/van-server.log 2>&1 &
+          node creator-van-living-20261206/qa-kinetic-seamless.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kinetic-seamless-rendered-review
+          path: review
+      - name: Save rendered frames for inspection
+        if: always()
+        run: |
+          test -n "$(ls -A review 2>/dev/null)" || exit 0
+          cp -R review /tmp/kinetic-review
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout --orphan kinetic-seamless-review-${GITHUB_RUN_ID}
+          git rm -rf .
+          mkdir -p review
+          cp /tmp/kinetic-review/* review/
+          git add review
+          git commit -m 'Kinetic visual review'
+          git push origin HEAD
