@@ -666,6 +666,21 @@ jobs:
           node --check _site/creator-van-living-20261206/magazine.js
           node --check _site/creator-van-living-20261206/moving-editorial.js
           node --check _site/creator-van-living-20261206/edition.js
+          node --check _site/creator-van-living-20261206/edition-07.js
+          python3 - <<'PYED07'
+          from pathlib import Path
+          import re
+          root=Path('_site/creator-van-living-20261206')
+          h=(root/'edition-07.html').read_text()
+          assert h.count('class="card ') == 5
+          assert h.count('class="unit-poster"') == 4
+          assert 'id="body-cut"' in h and 'id="front-wheel"' in h
+          assert 'id="opening"' in h and 'id="contents-menu"' in h
+          assert 'ink-interlude' not in h
+          for link in re.findall(r'(?:src|poster|href)="([^"]+)"',h):
+              if not link.startswith(('http','#')):
+                  assert (root/link.split('?')[0]).is_file(),link
+          PYED07
           python3 - <<'PYEDITION'
           from pathlib import Path
           import re

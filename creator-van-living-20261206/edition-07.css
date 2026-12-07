@@ -1,0 +1,43 @@
+/* Edition 07 — the original hand-drawn car becomes the single visual protagonist. */
+:root{--paper:#f1efe9;--ink:#262626;--blue:#55b7c3;--wine:#824b54}
+.opening-cover{background:var(--paper);isolation:isolate}
+.opening-cover .edition-type{top:20%;left:6%;right:5%;font-family:Arial,Helvetica,sans-serif;line-height:.8;letter-spacing:-.09em;z-index:1;font-size:clamp(65px,18vw,220px);font-weight:900}
+.opening-cover .edition-type span{display:block;margin:0;font-family:inherit;font-style:normal;font-weight:900;letter-spacing:-.085em;line-height:.79}
+.opening-cover .edition-type .maybe-word{font:italic 400 .53em/.85 Georgia,serif;letter-spacing:-.075em;color:var(--ink);margin:0 0 .10em .03em}
+.opening-cover .edition-type .creator-word{font-size:1em;line-height:.87;color:var(--ink)}
+.opening-cover .edition-type .van-word{font:italic 400 1.02em/.8 Georgia,serif;letter-spacing:-.10em;color:var(--blue);margin-left:47%;margin-top:.04em}
+.hero-car{position:absolute;left:-5%;top:43%;width:110%;z-index:3;mix-blend-mode:multiply;pointer-events:none;transform:rotate(-7deg)}
+.hero-car svg{width:100%;height:auto;display:block;overflow:visible;transform-origin:60% 83%}
+.opening-cover:not(.revealed) .hero-car svg{opacity:0;transform:translate3d(-65%,0,0)}
+.opening-cover.revealed .hero-car svg{animation:car-enter .95s .12s cubic-bezier(.18,.82,.22,1) both}
+.opening-cover.revealed .car-body{animation:body-settle 1s .52s cubic-bezier(.18,.82,.22,1) both}
+@keyframes car-enter{0%{opacity:0;transform:translate3d(-72%,6px,0) rotate(-3deg)}65%{opacity:1;transform:translate3d(2%,0,0) rotate(.7deg)}84%{transform:translate3d(-.5%,0,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes body-settle{0%{transform:translateY(0)}26%{transform:translateY(-3px)}53%{transform:translateY(1px)}78%{transform:translateY(-.7px)}100%{transform:translateY(0)}}
+.hero-sign{left:7%;bottom:7%}.hero-next{right:7%;bottom:6%;border:0;font-size:27px}
+.edition-note{top:12%;font-size:9px}
+.cover-page .page-inner{max-width:1120px}
+.cover-page .page-title{font-weight:750;letter-spacing:-.073em;top:15%;left:7%}
+.page-cv .page-title{font-size:clamp(67px,18vw,145px)}.page-cv .cv-card{top:32%;left:5%;width:90%;height:38%;--tilt:-4deg}
+.page-portfolio .portfolio-card{top:36%;left:3%;width:94%;--tilt:3deg}
+.page-map .map-card{left:28%;width:47%;top:31%;--tilt:-6deg}
+.page-sketch .sketch-card{top:28%;left:10%;width:80%;height:54%;--tilt:5deg}
+.cover-page .card{box-shadow:none;border:0;outline-offset:8px}
+.cover-page .page-description{bottom:10%!important;left:7%;right:7%;font-size:13px;color:#55554e}
+.cover-page .page-description .open-mark{font-size:22px;opacity:.72}
+.page-about .page-title{font-size:clamp(38px,11vw,105px);top:13%}
+.page-about .page-description{display:none}
+.cover-page .about-card{top:25%;left:7%;width:86%;height:60%;--tilt:0deg;background:none;overflow:visible;padding:0}
+.about-cover{width:100%;height:100%;border:0;padding:0;display:flex;flex-direction:column;justify-content:flex-start;gap:0}
+.about-photo{position:relative;width:100%;height:76%;min-height:0;background:#c8b59e;overflow:hidden;flex:none}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:80% 49%;display:block}
+.portrait-fallback{height:100%;display:grid;place-items:center;background:#e4ded0;color:#824b54}.portrait-fallback span{font:italic 400 clamp(58px,17vw,125px)/.77 Georgia,serif;letter-spacing:-.08em}
+.portrait-copy{display:flex;flex-direction:column;gap:5px;margin-top:16px}
+.portrait-copy strong{font:italic 400 clamp(32px,9.6vw,65px)/.95 Georgia,serif;letter-spacing:-.055em;color:#262626}
+.portrait-copy strong span{font:400 12px/1 Arial,sans-serif;letter-spacing:0;margin-left:8px}
+.portrait-copy p{margin:4px 0 0;font:13px/1.4 Arial,"PingFang SC",sans-serif;color:#262626}
+.portrait-copy small{font:11px/1.3 Arial,sans-serif;color:#6e6b62}
+.portrait-preview-button{position:absolute;bottom:5%;left:7%;font:10px/1.4 Arial,sans-serif;color:#66625a;text-decoration:underline;text-underline-offset:3px;z-index:5}
+.contents-menu .index-row>a{font-weight:500}.contents-menu .index-row>a small{color:#8c8981}
+@media(min-width:720px){.opening-cover .edition-type{top:15%;left:8%;font-size:clamp(120px,15vw,215px)}.opening-cover .edition-type .van-word{margin-left:31%}.hero-car{left:24%;width:72%;top:33%;transform:rotate(-6deg)}.edition-note{right:8%}.cover-page .page-title{font-size:clamp(60px,9vw,112px)}.page-cv .page-title{font-size:clamp(85px,14vw,160px)}.page-cv .cv-card{left:19%;width:66%;height:43%;top:32%}.page-portfolio .portfolio-card{left:18%;width:70%;top:28%}.page-map .map-card{left:49%;width:26%;top:19%}.page-sketch .sketch-card{left:43%;width:42%;height:63%;top:18%}.cover-page .about-card{left:37%;top:18%;width:57%;height:72%}.about-photo{height:76%}.portrait-copy{margin-top:18px}.portrait-preview-button{left:37%}}
+@media(max-height:680px){.opening-cover .edition-type{top:17%}.hero-car{top:41%}.cover-page .about-card{top:23%;height:66%}.portrait-copy{margin-top:9px;gap:3px}}
+@media(prefers-reduced-motion:reduce){.opening-cover.revealed .hero-car svg,.opening-cover.revealed .car-body{animation:none;opacity:1;transform:none}}
