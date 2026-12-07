@@ -664,6 +664,9 @@ jobs:
           PY
           node --check /tmp/creator-van-check.js
           node --check _site/creator-van-living-20261206/magazine.js
+          node --check _site/creator-van-living-20261206/moving-editorial.js
+          test -s _site/creator-van-living-20261206/moving-editorial.html
+          test -s _site/creator-van-living-20261206/moving-editorial.css
           test -s _site/creator-van-living-20261206/magazine.html
           test -s _site/creator-van-living-20261206/magazine.css
           test -s _site/creator-van-living-20261206/sketchbook/bicycle-display.mp4
