@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: 22
       - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
           npm install --no-save playwright
           npx playwright install --with-deps chromium webkit
       - run: |
@@ -34,7 +36,7 @@ jobs:
       - name: Save rendered frames for inspection
         if: always()
         run: |
-          test -d review
+          test -n "$(ls -A review 2>/dev/null)" || exit 0
           cp -R review /tmp/kinetic-review
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
