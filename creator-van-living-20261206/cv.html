@@ -87,4 +87,4 @@ let q=false;addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame((
 async function toggleSound(){enabled=!enabled;updateSoundUI();if(enabled){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();if(active?.id==='signature'&&!reduce)signature(active);track(active?.id)}catch(e){enabled=false;updateSoundUI()}}else stopTrack()}
 
 for(const btn of document.querySelectorAll('.scene-play'))btn.onclick=()=>{const el=document.getElementById(btn.dataset.scene);if(active!==el){el.scrollIntoView({behavior:reduce?'instant':'smooth',block:'center'});select(el,true)}toggleSound()};document.addEventListener('visibilitychange',()=>{if(document.hidden){active?.querySelector('video')?.pause();stopTrack()}else if(!opened)select(active,true)});sync();
-</script></body></html>
+</script><script>(()=>{if(new URLSearchParams(location.search).get('from')==='montage'){const home=document.querySelector('.standalone-home');if(home)home.setAttribute('href','index.html#home')}})();</script></body></html>

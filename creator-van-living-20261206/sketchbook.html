@@ -179,4 +179,4 @@ archiveContent.addEventListener('click',()=>{if(performance.now()-lastTouch>500)
 archiveContent.addEventListener('wheel',e=>{if(current?.tagName==='IMG'){e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.002),1,4);bound();transform()}},{passive:false});
 document.addEventListener('keydown',e=>{if(!archiveViewer.open)return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 })();
-</script></body></html>
+</script><script>(()=>{if(new URLSearchParams(location.search).get('from')==='montage'){const home=document.querySelector('.standalone-home');if(home)home.setAttribute('href','index.html#home')}})();</script></body></html>
