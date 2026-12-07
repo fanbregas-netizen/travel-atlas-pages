@@ -32,6 +32,18 @@ body.intro-running .cover-van{translate:calc((1 - var(--cover-alpha,0))*-20px) 0
 @media(min-width:720px){.cover-layout{width:min(80%,calc(100svh*.96),900px)}.folio-cover .architecture-window{left:var(--film-l,29%);right:var(--film-r,15%);top:var(--film-t,10%);bottom:var(--film-b,7%)}.folio-cover .architect-title span:nth-child(1),.folio-cover .architect-title span:nth-child(2){font-size:clamp(58px,10svh,100px)}.folio-cover .architect-title span:nth-child(2){top:17%}.folio-cover .architect-title span:nth-child(3){font-size:clamp(95px,19svh,160px);bottom:9%}.cover-map{right:7%;top:22%;width:22%}.cover-van{left:5%;bottom:24%;width:33%}}
 @media(max-width:719px) and (max-height:700px){.folio-cover .architect-title span:nth-child(1),.folio-cover .architect-title span:nth-child(2){font-size:clamp(39px,12vw,70px)}.folio-cover .architect-title span:nth-child(3){font-size:clamp(64px,20vw,110px)}}
 @media(prefers-reduced-motion:reduce){.cover-map,.cover-van{translate:none!important;transform:none!important}}
+
+/* Isolate the new composition from legacy title and pointer rules. */
+.folio-cover .poster-stage{pointer-events:auto}
+.folio-cover .cover-work{pointer-events:auto}
+.folio-cover h1.architect-title span:last-child{position:absolute;left:5%;right:auto;top:auto;bottom:7%;z-index:auto}
+.folio-cover .architect-title span:nth-child(1),.folio-cover .architect-title span:nth-child(2){font-size:clamp(45px,14vw,88px)}
+.folio-cover .cover-van{bottom:24%;width:35%}
+.folio-cover .cover-map{width:26%}
+.folio-cover .cover-credit{bottom:2.8%;right:20%}
+.folio-cover{height:100svh!important;min-height:0!important}
+@media(min-width:720px){.folio-cover h1.architect-title span:last-child{bottom:8%}.folio-cover .architect-title span:nth-child(1),.folio-cover .architect-title span:nth-child(2){font-size:clamp(58px,10svh,100px)}.folio-cover .cover-van{width:31%}.folio-cover .cover-map{width:22%}.folio-cover .cover-credit{right:7%}}
+@media(max-width:719px) and (max-height:700px){.folio-cover .architect-title span:nth-child(1),.folio-cover .architect-title span:nth-child(2){font-size:clamp(39px,12vw,70px)}}
 </style></head><body>
 <header class="mast"><a href="#home" class="brand visually-hidden" data-jump="home">maybe creator van.</a><button id="menu-toggle" aria-label="打开目录，上拉展开" aria-expanded="false" aria-controls="menu"><svg class="index-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M8 13l22-2M8 20l24 1M8 28l15 1'/><circle cx='32' cy='29' r='2' fill='currentColor' stroke='none'/></svg></button></header>
 <main id="book">
