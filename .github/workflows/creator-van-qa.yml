@@ -1,0 +1,33 @@
+name: Creator Van Edition 09 browser QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'creator-van-living-20261206/edition-09.*'
+      - 'creator-van-living-20261206/qa-edition-09.cjs'
+      - '.github/workflows/creator-van-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test runner
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Check layout and interactions
+        run: |
+          mkdir -p qa-shots
+          python3 -m http.server 8765 > /tmp/van-server.log 2>&1 &
+          node creator-van-living-20261206/qa-edition-09.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: edition-09-qa-screenshots
+          path: qa-shots

@@ -1,0 +1,60 @@
+/* Edition 09 — the opening is a mask over the real homepage, not a second collage. */
+:root{--paper:#f1efe9;--ink:#222320}
+html,body,.cover,.opening-cover,.cover-page,.moving-end{background:var(--paper)}
+.cinema-cover .cover-layout{width:min(100%,1160px)}
+.cinema-cover .collage-title{left:6%;top:12%;font-size:clamp(60px,17.2vw,150px);line-height:.81;letter-spacing:-.08em;z-index:5}
+.cinema-cover .collage-author{left:6.5%;top:36.5%;font-size:13px}
+.cinema-cover .collage-art{top:29%;bottom:8%;transform:translateY(calc(var(--collage-scroll,0)*-16px))}
+.cinema-cover .shape-teal{left:15%;top:20%;width:51%;height:73%;background:#43a3a8;opacity:.88;transform:rotate(32deg)}
+.cinema-cover .shape-sun{right:9%;top:5%;width:25%;background:#d5ab4b;opacity:.83}
+.cinema-cover .collage-architecture{left:5%;top:27%;width:55%;height:38%;clip-path:polygon(0 15%,87% 0,100% 15%,94% 81%,8% 100%,0 73%);background:transparent;transform:rotate(-7deg)}
+.cinema-cover .collage-girl{right:5%;top:6%;width:50%;height:62%;transform:rotate(4deg);overflow:hidden}
+.cinema-cover .collage-car{left:-5%;top:49%;width:98%;height:48%;transform:rotate(-6deg);overflow:hidden}
+.cinema-cover .collage-doodle{right:-1%;top:48%;width:20%;height:43%;opacity:.28}
+.cinema-cover .collage-architecture video{object-fit:cover;filter:saturate(.55)}
+.cinema-cover.behind-opening .collage-title,.cinema-cover.behind-opening .collage-author,.cinema-cover.behind-opening .hero-next,.cinema-cover.behind-opening .collage-date{opacity:0}
+.cinema-cover.behind-opening.arriving .collage-title,.cinema-cover.behind-opening.arriving .collage-author{opacity:1;transition:opacity .55s .18s ease}
+.cinema-cover.revealed .collage-title span,.cinema-cover.revealed .collage-art,.cinema-cover.revealed .collage-car{animation:none}
+.cinema-opening{position:fixed;inset:0;background:transparent;display:block;z-index:100;overflow:hidden;isolation:isolate}
+.cinema-opening #cinema-mask{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+.cinema-opening #black-curtain{opacity:1}
+.cinema-opening .white-brand{opacity:1;animation:cinema-type-in .38s ease-out both}
+.cinema-opening .mask-ink{opacity:0}
+.cinema-opening.aperture .white-brand{opacity:0;animation:none;transition:opacity .48s ease}
+.cinema-opening.aperture .mask-ink{opacity:1;transition:opacity .48s ease}
+.cinema-opening.through .mask-zoom{transform-origin:166px 134px;animation:cinema-through .86s cubic-bezier(.62,.03,.22,1) both}
+.cinema-opening.through #black-curtain{animation:cinema-clear .86s linear both}
+.cinema-credit{position:absolute;left:7%;bottom:15%;color:#f1efe9;font:13px Arial,sans-serif;transition:opacity .3s}
+.cinema-opening.aperture .cinema-credit,.cinema-opening.through #skip{opacity:0;pointer-events:none}
+.cinema-opening #skip{position:absolute;right:6%;top:calc(18px + env(safe-area-inset-top));font:12px Arial;color:#f1efe9;border:0;padding:12px;z-index:4}
+@keyframes cinema-type-in{from{opacity:0}to{opacity:1}}
+@keyframes cinema-through{0%{transform:scale(1)}100%{transform:scale(19)}}
+@keyframes cinema-clear{0%,60%{opacity:1}100%{opacity:0}}
+/* No decorative panels or secondary frames around the authored media. */
+.cover-page .card{border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;padding:0}
+.cover-page .card-media{border:0!important;box-shadow:none!important;border-radius:0!important;padding:0;background:transparent}
+.cover-page .cv-card .card-media{background:#090a09}
+.cover-page .portfolio-card .card-media,.cover-page .map-card .card-media,.cover-page .sketch-card .card-media{background:transparent}
+.cover-page .portfolio-card .unit img,.cover-page .portfolio-card .unit video{object-fit:contain}
+.cover-page .map-card .unit img,.cover-page .map-card .unit video{object-fit:contain}
+.cover-page .map-card{aspect-ratio:512/910}
+.cover-page .sketch-card .card-media{mix-blend-mode:multiply}
+.cover-page .page-title{z-index:2}
+.ambient-art{opacity:calc(var(--ambient-alpha,.09)*.60);mask-image:radial-gradient(ellipse at center,#000 16%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,#000 16%,transparent 70%)}
+.ambient-cycle{top:-4%;right:-14%}.ambient-study{top:-4%;right:-11%}.ambient-route{top:-6%;left:-15%}
+/* Portrait: use original 4:3 photograph rather than a tall cropped picture in a card. */
+.page-about .page-inner{display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:clamp(70px,12vh,130px) 7% clamp(55px,8vh,100px);gap:clamp(15px,3vh,32px)}
+.page-about .page-title{position:static;font:500 clamp(21px,5vw,34px)/1 Arial,sans-serif;letter-spacing:-.045em;align-self:flex-start;color:#262626;margin:0}
+.page-about .about-card{position:relative;inset:auto;width:100%;height:auto;--tilt:0deg;transform:none;display:block;max-width:100%;overflow:visible}
+.page-about .about-card.held{transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.015)}
+.page-about .about-cover{height:auto;width:100%;gap:0}
+.page-about .about-photo{width:100%;height:auto;aspect-ratio:4/3;background:transparent}
+.page-about .about-photo img{object-fit:contain;object-position:center}
+.page-about .portrait-copy{margin-top:clamp(16px,3vh,27px);gap:8px}
+.page-about .portrait-copy strong{font:italic 400 clamp(38px,11vw,72px)/.9 Georgia,serif;letter-spacing:-.06em}
+.page-about .portrait-copy strong span{font:400 13px Arial,sans-serif;letter-spacing:0;margin-left:10px}
+.page-about .portrait-copy p{font:400 14px/1.45 Arial,"PingFang SC",sans-serif;margin:3px 0 0}
+.page-about .portrait-copy small{font:400 11px/1.3 Arial;color:#6c6a62}
+@media(min-width:720px){.cinema-cover .collage-title{top:15%;left:7%;font-size:clamp(95px,min(12vw,18vh),180px)}.cinema-cover .collage-author{top:62%;left:8%}.cinema-cover .collage-art{left:31%;right:0;top:13%;bottom:9%}.page-about .page-inner{display:grid;grid-template-columns:1fr 2fr;align-content:center;align-items:start;gap:5%;padding:9% 7%}.page-about .page-title{font-size:clamp(30px,4vw,65px);padding-top:8px}.page-about .about-card{grid-column:2}.page-about .about-photo{max-height:55vh}.page-about .portrait-copy strong{font-size:clamp(45px,5vw,80px)}}
+@media(max-height:680px) and (max-width:719px){.cinema-cover .collage-title{font-size:clamp(56px,16vw,100px);top:11%}.cinema-cover .collage-author{top:36%}.page-about .page-inner{padding-top:65px;padding-bottom:42px;gap:14px}.page-about .portrait-copy{margin-top:14px;gap:4px}}
+@media(prefers-reduced-motion:reduce){.cinema-opening{display:none!important}.cinema-cover .collage-title,.cinema-cover .collage-art{animation:none!important;opacity:1}.ambient-art{transform:none!important}}
