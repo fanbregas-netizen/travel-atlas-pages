@@ -1,0 +1,47 @@
+name: Creator Van Kinetic Flow visual QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'creator-van-living-20261206/kinetic-flow*'
+      - 'creator-van-living-20261206/kinetic-art-flow.svg'
+      - 'creator-van-living-20261206/qa-kinetic-flow.cjs'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - run: |
+          mkdir -p review
+          ffmpeg -hide_banner -loglevel error -y -ss 4.5 -i creator-van-living-20261206/media/footprint-cover.mp4 -frames:v 1 -c:v libwebp -quality 86 creator-van-living-20261206/media/footprint-flow.webp
+          cp creator-van-living-20261206/media/footprint-flow.webp review/footprint-flow.webp
+          python3 -m http.server 8765 >/tmp/van-server.log 2>&1 &
+          node creator-van-living-20261206/qa-kinetic-flow.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kinetic-flow-rendered-review
+          path: review
+      - name: Save rendered frames for inspection
+        if: always()
+        run: |
+          test -d review
+          cp -R review /tmp/kinetic-review
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout --orphan kinetic-flow-review-${GITHUB_RUN_ID}
+          git rm -rf .
+          mkdir -p review
+          cp /tmp/kinetic-review/* review/
+          git add review
+          git commit -m 'Kinetic visual review'
+          git push origin HEAD
