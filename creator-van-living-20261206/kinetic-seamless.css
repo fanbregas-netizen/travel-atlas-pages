@@ -250,3 +250,17 @@ body.sheet-visible .mast .brand{opacity:.5}
 @media(min-width:720px){.about .scene{grid-template-columns:1fr 2fr;padding:7%;gap:5%}.portrait-composition{aspect-ratio:1.28;max-height:58svh}.portrait-lettering{font-size:clamp(80px,10vw,150px)}}
 @media(max-width:719px) and (max-height:700px){.about .scene{padding:56px 7% 55px;gap:10px}.portrait-composition{aspect-ratio:1.18}.portrait-lettering{font-size:clamp(46px,14vw,80px)}}
 @media(prefers-reduced-motion:reduce){#intro,#menu,#menu-shade,.opening-type,.opening-moving-art{animation:none!important;transition:none!important}}
+
+/* Final portrait study: preserve the original photograph; an independently removable ink overlay. */
+.portrait-image{inset:0 0 0 12%;background:#262825}
+.portrait-image img{object-fit:cover;object-position:center center;filter:saturate(.88)}
+.portrait-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.portrait-lettering{bottom:5.5%;color:#dce33e;line-height:.78;letter-spacing:-.09em;text-shadow:none}
+.portrait-composition{aspect-ratio:4/5}
+@media(min-width:720px){.portrait-composition{aspect-ratio:1.15;max-height:57svh}.portrait-lettering{font-size:clamp(80px,9vw,135px)}}
+@media(max-width:719px) and (max-height:700px){.portrait-composition{aspect-ratio:1.05}}
+/* Let the title settle into the exact home position before the curtain lifts. */
+.opening-type{transform:translateY(65px);transition:transform .68s cubic-bezier(.2,.78,.25,1),opacity .6s ease}
+#intro.aperture .opening-type{transform:translateY(0)}
+#intro.out .opening-type{transform:translateY(0);opacity:1}
+@media(prefers-reduced-motion:reduce){.opening-type{transform:none!important}}
