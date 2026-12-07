@@ -31,7 +31,7 @@ all('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
 document.addEventListener('visibilitychange',refresh);window.addEventListener('pageshow',refresh);document.addEventListener('contextmenu',e=>{if(e.target.closest('.work,img,video'))e.preventDefault()});
 const scenes=all('.hero,.chapter');let raf=0;function paint(){raf=0;const h=innerHeight;let nearest=null,dist=Infinity;for(const s of scenes){const y=s.getBoundingClientRect().top/h;const p=Math.max(-1,Math.min(1,y));s.style.setProperty('--travel',reduce?0:p);if(Math.abs(y)<dist){dist=Math.abs(y);nearest=s.id}}all('#menu [data-jump]').forEach(a=>a.setAttribute('aria-current',String(a.dataset.jump===nearest)))}addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(paint)},{passive:true});addEventListener('resize',paint);paint();
 
-const film=q('#hero-film'),canvas=q('#opening-film'),ctx=canvas.getContext('2d'),mask=document.createElement('canvas'),mc=mask.getContext('2d'),still=new Image();still.src='media/portfolio-cover-poster.webp';
+const film=q('#hero-film'),canvas=q('#opening-film'),ctx=canvas.getContext('2d'),mask=document.createElement('canvas'),mc=mask.getContext('2d'),still=new Image();still.src='media/west-lake-poster.jpg';
 let timers=[],finished=false,exiting=false,openingRaf=0,openingStart=0,heroVisible=true;
 function filmSync(){if(heroVisible&&!document.hidden&&!menuOpen&&!reduce)film.play().catch(()=>{});else film.pause()}
 new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;filmSync()},{threshold:0.05}).observe(q('#home'));
