@@ -667,6 +667,20 @@ jobs:
           node --check _site/creator-van-living-20261206/moving-editorial.js
           node --check _site/creator-van-living-20261206/edition.js
           node --check _site/creator-van-living-20261206/edition-07.js
+          node --check _site/creator-van-living-20261206/edition-08.js
+          python3 - <<'PYED08'
+          from pathlib import Path
+          import re
+          root=Path('_site/creator-van-living-20261206')
+          h=(root/'edition-08.html').read_text()
+          assert h.count('class="card ') == 5
+          assert h.count('class="ambient-art ') == 3
+          assert 'class="opening-words"' in h and 'class="collage-girl"' in h
+          assert 'src="media/about-portrait.webp"' in h and 'ink-interlude' not in h
+          for link in re.findall(r'(?:src|poster|href)="([^"]+)"',h):
+              if not link.startswith(('http','#')):
+                  assert (root/link.split('?')[0]).is_file(),link
+          PYED08
           python3 - <<'PYED07'
           from pathlib import Path
           import re
@@ -788,3 +802,14 @@ jobs:
           test "$(wc -c </tmp/edition07-portrait)" -eq 550576
           test "$(git hash-object /tmp/edition07-portrait)" = '56e206910b3e1ec241b0d7e6b7910e45aca264f4'
           echo 'PASS: Edition 07 public page and exact portrait image'
+
+      - name: Verify LIVE Creator Van Edition 08
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE='https://fanbregas-netizen.github.io/travel-atlas-pages/creator-van-living-20261206'
+          for file in edition-08.html edition-08.css edition-08.js; do
+            curl -fsSL --retry 12 --retry-delay 3 --retry-all-errors --max-time 25 "${BASE}/${file}?release=${GITHUB_SHA}" -o "/tmp/${file}"
+            cmp "_site/creator-van-living-20261206/${file}" "/tmp/${file}"
+          done
+          echo 'PASS: Edition 08 public files match built files'
