@@ -38,8 +38,5 @@ let seen=false;try{seen=sessionStorage.getItem('van-edition-intro-07')==='1'}cat
 function reveal(){introActive=false;intro.hidden=true;cover.inert=false;hero.classList.add('revealed');states.forEach(resumeState);}
 if(!seen&&!reduced){intro.hidden=false;introActive=true;cover.inert=true;states.forEach(pauseState);let exited=false;function exit(){if(exited)return;exited=true;intro.classList.add('out');try{sessionStorage.setItem('van-edition-intro-07','1')}catch{}setTimeout(reveal,520)}document.querySelector('#skip').onclick=exit;setTimeout(exit,1080)}else reveal();
 
-// Use the exact supplied photo, if the reviewer picks it locally; no upload or sharing.
-const picker=document.querySelector('#portrait-picker'),pickButton=document.querySelector('#portrait-picker-button'),portrait=document.querySelector('#portrait'),fallback=document.querySelector('#portrait-fallback');let portraitURL='';
-function showPortrait(src){portrait.onload=()=>{portrait.hidden=false;fallback.hidden=true;pickButton.hidden=true};portrait.onerror=()=>{portrait.hidden=true;fallback.hidden=false;pickButton.hidden=false};portrait.src=src}
-pickButton.onclick=()=>picker.click();picker.addEventListener('change',()=>{const file=picker.files?.[0];if(!file)return;if(portraitURL)URL.revokeObjectURL(portraitURL);portraitURL=URL.createObjectURL(file);showPortrait(portraitURL)});
+const portrait=document.querySelector('#portrait'),fallback=document.querySelector('#portrait-fallback');function portraitCheck(){const ok=portrait.naturalWidth>0;portrait.hidden=!ok;fallback.hidden=ok}portrait.addEventListener('load',portraitCheck);portrait.addEventListener('error',portraitCheck);if(portrait.complete)portraitCheck();
 })();
