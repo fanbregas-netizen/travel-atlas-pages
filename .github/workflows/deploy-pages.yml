@@ -652,9 +652,20 @@ jobs:
           import re
           p=Path('_site/creator-van-living-20261206')
           h=(p/'index.html').read_text()
+          import subprocess
           scripts=re.findall(r'<script>(.*?)</script>', h, re.S)
-          assert len(scripts)==1
-          Path('/tmp/creator-van-check.js').write_text(scripts[0])
+          assert scripts, 'No inline homepage scripts found'
+          for i, script in enumerate(scripts):
+              target=Path(f'/tmp/creator-van-check-{i}.js')
+              target.write_text(script)
+              subprocess.run(['node','--check',str(target)],check=True)
+          for src in re.findall(r'<script\\b[^>]*\\bsrc="([^"]+)"',h):
+              if not src.startswith(('http','//')):
+                  target=p/src.split('?')[0]
+                  assert target.is_file(),src
+                  subprocess.run(['node','--check',str(target)],check=True)
+          assert 'approved-home-montage.png' in h
+          assert (p/'media/approved-home-montage.png').stat().st_size>1000
           for name in ['portfolio','footprint']:
               assert (p/'media'/f'{name}-cover.mp4').stat().st_size>1000
           for i in range(5):
@@ -662,7 +673,6 @@ jobs:
           for name in ['cars','characters','cv','objects','product']:
               assert (p/'sketchbook'/f'{name}-display.webp').stat().st_size>1000
           PY
-          node --check /tmp/creator-van-check.js
           node --check _site/creator-van-living-20261206/magazine.js
           node --check _site/creator-van-living-20261206/moving-editorial.js
           node --check _site/creator-van-living-20261206/edition.js
