@@ -1,0 +1,31 @@
+name: Creator Van Paper Cut browser QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'creator-van-living-20261206/paper-cut.*'
+      - 'creator-van-living-20261206/qa-paper-cut.cjs'
+      - '.github/workflows/creator-van-paper-cut.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - run: |
+          mkdir -p qa-shots
+          python3 -m http.server 8765 >/tmp/van-server.log 2>&1 &
+          node creator-van-living-20261206/qa-paper-cut.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paper-cut-rendered-screenshots
+          path: qa-shots
