@@ -1,0 +1,27 @@
+name: Creator Van approved montage interaction QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'creator-van-living-20261206/index.html'
+      - 'creator-van-living-20261206/montage-polish.js'
+      - 'creator-van-living-20261206/qa-montage-polish.cjs'
+      - '.github/workflows/creator-van-montage-polish.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - run: |
+          node --check creator-van-living-20261206/montage-polish.js
+          python3 -m http.server 8765 >/tmp/montage-server.log 2>&1 &
+          node creator-van-living-20261206/qa-montage-polish.cjs
