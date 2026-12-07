@@ -6,6 +6,7 @@ on:
       - 'creator-van-living-20261206/kinetic-flow*'
       - 'creator-van-living-20261206/kinetic-art-flow.svg'
       - 'creator-van-living-20261206/qa-kinetic-flow.cjs'
+      - '.github/workflows/creator-van-kinetic-flow.yml'
   workflow_dispatch:
 permissions:
   contents: write
