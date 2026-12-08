@@ -239,3 +239,18 @@ html[data-opening="rise"] body.intro-running.exposing #home .opening-curtain,
 html[data-opening="rise"] body.intro-running.exposing #home .landscape,
 html[data-opening="rise"] body.intro-running.exposing #home .lettering{animation:none!important}
 }
+
+/* Stage 01B: home-only pigment field and tactile paper grain.
+   A single shared paint definition preserves B3's exact handoff. */
+#home{
+  --home-surface:radial-gradient(ellipse at 25% 12%,rgba(226,222,197,.14),transparent 64%),radial-gradient(ellipse at 84% 46%,rgba(43,70,93,.16),transparent 70%),radial-gradient(ellipse at 48% 100%,rgba(208,199,165,.13),transparent 54%);
+  background-image:var(--home-surface);
+}
+html[data-opening="rise"].intro-preflight #home .opening-curtain,
+html[data-opening="rise"] body.intro-running #home .opening-curtain{
+  background-color:var(--sky);background-image:var(--home-surface);
+}
+#home::after{
+  background-image:url('home-paper-pigment.svg');background-size:280px 280px;
+  opacity:.58;mix-blend-mode:soft-light;
+}
