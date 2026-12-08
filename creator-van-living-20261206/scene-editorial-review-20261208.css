@@ -124,3 +124,21 @@ body.intro-running #home .lettering text:nth-of-type(3){animation-delay:130ms}
 #menu .menu-symbol{transition:transform .4s cubic-bezier(.22,.82,.24,1.1)}
 #menu .menu-list a:active .menu-symbol{transform:scale(.88) rotate(-4deg)}
 @media(prefers-reduced-motion:reduce){body.intro-running #home .lettering text{animation:none!important}}
+
+/* V4: preserve the approved irregular composition; finish the interaction layer. */
+#book{transform-origin:50% var(--sheet-origin,0px);transform:scale(var(--sheet-scale,1));transition:transform .55s cubic-bezier(.22,.78,.22,1);border-radius:var(--sheet-radius,0px)}
+body.sheet-dragging #book{transition:none}
+#menu{max-height:min(82svh,calc(100dvh - env(safe-area-inset-top) - 12px));padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+#menu-shade{background:#122632}
+#menu .menu-list a{min-width:0;touch-action:manipulation}
+#menu .menu-list a:focus-visible,#menu-toggle:focus-visible,#replay-opening:focus-visible,#skip:focus-visible,.cover-down:focus-visible,.sign:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+#book .sketch .surface{-webkit-mask:none;mask:none}
+#book .sketch .unit:has(img[src$="/bicycle.jpg"]){-webkit-mask:url('media/scene-review-sketch-mask.png') center/100% 100% no-repeat;mask:url('media/scene-review-sketch-mask.png') center/100% 100% no-repeat}
+#book .sketch .unit img,#book .sketch .unit video{object-fit:contain}
+#book .chapter .work:focus-visible{outline:2px solid var(--cream);outline-offset:6px}
+#book .chapter .work{will-change:auto}
+#book .chapter .work.held{will-change:transform}
+html.intro-preflight #home,html.intro-preflight #home .landscape,body.intro-running:not(.exposing) #home,body.intro-running:not(.exposing) #home .landscape{transition:none!important}
+body.intro-running:not(.exposing) #home .lettering{transition:none}
+body.intro-running .cover-down,body.intro-running #replay-opening,body.intro-running .mast{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#book{transform:none!important;transition:none!important}}

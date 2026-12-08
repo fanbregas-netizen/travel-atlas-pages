@@ -50,3 +50,26 @@ body{font-family:Arial,"PingFang SC",sans-serif}
  .scene-cv-detail #signature .panel{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.standalone-home{transition:none!important}}
+
+/* Preserve the original animation/caption assets; make the print palette continuous. */
+.scene-cv-detail #story .panel{background:var(--blue)}
+.scene-cv-detail #story .art{mix-blend-mode:screen}
+.scene-cv-detail #story .scene-copy{overflow-wrap:normal}
+.scene-cv-detail .scene-play{touch-action:manipulation;transition:scale .27s cubic-bezier(.22,.82,.24,1)}
+.scene-cv-detail .scene-play:active{scale:.91}
+#aboutPage .about-contact a{display:flex;align-items:center;line-height:1.45}
+@media(max-width:719px) and (orientation:portrait) and (max-height:750px){
+ .scene-cv-detail #story section:not(#signature) .panel{height:76svh}
+ .scene-cv-detail #story section:not(#signature) .art{top:6%!important;height:48%!important}
+ .scene-cv-detail #story section:not(#signature) .layer{top:4%;height:51%}
+ .scene-cv-detail #story section:not(#signature) .scene-copy{top:56%;width:83%!important}
+ .scene-cv-detail #hotel .panel{transform:translateY(7%)}
+ .scene-cv-detail #hotel .career-title{top:9%;font-size:clamp(84px,26vw,115px)}
+ .scene-cv-detail #hotel .scene-copy{top:56%}
+ .scene-cv-detail .scene-copy h2{font-size:clamp(19px,5.5vw,24px)}
+ .scene-cv-detail .scene-copy p{font-size:clamp(13px,3.8vw,16px)}
+ .scene-cv-detail .scene-copy .scene-index{margin-bottom:4px}
+ .scene-cv-detail .scene-copy h2 span{margin-bottom:2px}
+ .scene-cv-detail .scene-copy p .handline{margin-bottom:2px}
+}
+@media(prefers-reduced-motion:reduce){.scene-cv-detail .scene-play{transition:none}}
