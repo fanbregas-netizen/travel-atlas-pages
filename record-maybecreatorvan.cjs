@@ -28,6 +28,6 @@ const url='https://fanbregas-netizen.github.io/travel-atlas-pages/maybecreatorva
  console.log('Tour completed');
  }finally{
  if(audio?.stdin?.writable){audio.stdin.write('q\n');await Promise.race([new Promise(r=>audio.once('close',r)),new Promise(r=>setTimeout(r,2000))]);}
- await c.close();await b.close();await video.saveAs('recording/tour.webm');
+ const raw=await video.path();await c.close();try{fs.copyFileSync(raw,'recording/tour.webm');assert(fs.statSync('recording/tour.webm').size>10000,'Recorded video is empty');console.log('Saved recording:',fs.statSync('recording/tour.webm').size,'bytes')}finally{await b.close()}
  }
 })().catch(e=>{console.error(e);process.exit(1)});
