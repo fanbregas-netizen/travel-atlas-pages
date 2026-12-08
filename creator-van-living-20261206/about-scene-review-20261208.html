@@ -1,66 +1,89 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#557690"><title>WHO?? — maybe creator van.</title><style>
-:root{--blue:#557690;--cream:#efdebf;--accent:#e15431;--gold:#f3cd62;--rail:clamp(24px,6.15vw,76px);font-family:Arial,"PingFang SC",sans-serif;color:var(--cream);background:var(--blue);font-synthesis:none}
-*{box-sizing:border-box}html,body{margin:0;width:100%;background:#557690;min-height:100%;overflow-x:clip}body{font-size:15px}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+:root{--blue:#557690;--dark:#263e50;--paper:#efdebf;--cream:#efdebf;--ink:#263e50;--bright:#e15431;--rail:20px;--heavy:Inter,"Arial Black",Arial,"PingFang SC",sans-serif;font-family:Arial,"PingFang SC",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;background:#557690;min-height:100%;overflow-x:clip}html{scroll-behavior:smooth}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:8;background:url('home-paper-pigment.svg');background-size:280px 280px;mix-blend-mode:soft-light;opacity:.3;animation:grain 2.4s steps(1,end) infinite}
 @keyframes grain{0%,100%{background-position:0 0}25%{background-position:3px -2px}50%{background-position:-3px 2px}75%{background-position:2px 3px}}
-.sitehead{position:sticky;top:0;z-index:10;background:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:calc(12px + env(safe-area-inset-top)) var(--rail) 12px}
-.standalone-home{display:flex;align-items:center;min-height:36px;width:clamp(104px,30vw,170px)}
+.sitehead{position:absolute;top:calc(33px + env(safe-area-inset-top));left:0;right:0;z-index:10;height:77px;pointer-events:none}
+.standalone-home{display:block;position:absolute;left:50%;transform:translateX(-50%);width:200px;min-height:44px;pointer-events:auto}
 .standalone-home img{display:block;width:100%;height:auto;filter:sepia(1) saturate(.58)}
-.standalone-label{font:800 12px/1 Arial,sans-serif;letter-spacing:.045em}
-#aboutPage{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;max-width:1190px;margin:auto;padding:0 var(--rail) max(38px,env(safe-area-inset-bottom))}
-#aboutPage>section,#aboutPage>.about-contact{min-width:0;width:100%}
+.return-button{position:absolute;right:20px;top:2px;width:50px;height:50px;background:var(--dark);color:var(--cream);border-radius:50%;display:grid;place-items:center;pointer-events:auto}
+.return-button svg{width:25px;height:25px}
+#aboutPage{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;margin:0;padding:0}
+#aboutPage>section,#aboutPage>.about-contact{min-width:0;width:100%;position:relative}
 h1,h2,p{margin:0}
-.who-opening{padding:clamp(28px,7vh,85px) 0 clamp(40px,9vw,105px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center}
-.who-heading{min-width:0}
-.about-title{font:900 clamp(65px,24vw,210px)/.82 Inter,"Arial Black",Arial,sans-serif;letter-spacing:-.095em;white-space:nowrap}
-.about-title span{color:var(--accent)}
-.who-heading p{margin-top:24px;font-size:clamp(14px,2vw,18px);line-height:1.65;max-width:29em}
+.who-opening{height:100svh;min-height:620px;background:var(--blue);color:var(--cream);overflow:hidden;isolation:isolate;display:grid;place-items:center}
+.who-heading{position:absolute;top:26.54%;left:0;right:0;text-align:center;z-index:3;width:100%;padding:0 15px}
+.about-title{font:900 clamp(76px,22.05vw,86px)/1 var(--heavy);letter-spacing:-.06em;color:#f0ce60}
+.who-heading p{font:700 32px/1.4 var(--heavy);letter-spacing:-.04em;max-width:736px;margin:0 auto;text-wrap:balance}
 .who-heading p b{font-weight:900}
-.about-frontispiece{width:100%;height:clamp(235px,42svh,480px);min-width:0;display:grid;place-items:center}
+.about-frontispiece{position:absolute;width:332px;height:455px;right:-210px;top:6%;z-index:1;pointer-events:none;opacity:.8}
 .about-frontispiece img{width:100%;height:100%;object-fit:contain;display:block}
-.who-facts{padding:24px 0 clamp(55px,10vw,125px);border-top:1px solid #efdebf70}
-.who-kicker{font:700 11px/1.2 Arial,sans-serif;letter-spacing:.14em;margin-bottom:28px}
-.fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px}
-.fact{min-width:0;display:flex;flex-direction:column;justify-content:flex-start}
-.fact strong{display:block;font:900 clamp(48px,15vw,145px)/.8 Inter,"Arial Black",Arial,sans-serif;letter-spacing:-.09em;color:var(--gold);white-space:nowrap}
-.fact strong span{font-size:.5em;vertical-align:top;line-height:1.05}
-.fact p{font:800 10px/1.3 Arial,sans-serif;letter-spacing:.015em;margin-top:16px}
-.fact small{font:400 12px/1.55 Arial,"PingFang SC",sans-serif;display:block;margin-top:7px;letter-spacing:0}
-.who-story{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:28px;align-items:start;padding:0 0 36px}
-.story-title h2{font:900 clamp(44px,13vw,108px)/.9 Inter,"Arial Black",Arial,sans-serif;letter-spacing:-.075em}
-.story-title span{color:var(--accent)}
-.about-copy{display:block;width:100%;min-width:0;max-width:100%;justify-self:stretch}
-.about-copy p{font:400 15px/1.85 Arial,"PingFang SC",sans-serif;margin-bottom:20px;max-width:36em}
-.who-cv{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #efdebf80;min-height:46px;font-weight:700;font-size:13px;margin-top:-22px}
-.who-gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:center;padding:22px 0 clamp(55px,10vw,110px)}
-.who-gallery a{display:block;width:100%;min-width:0;overflow:hidden}
-.who-gallery img{width:100%;height:100%;object-fit:contain;display:block;max-height:360px;transition:transform 700ms cubic-bezier(.22,.78,.22,1)}
-.who-gallery a:active img{transform:scale(.98)}
-.gallery-space{grid-column:1/-1;aspect-ratio:16/10}.gallery-sketch,.gallery-career{aspect-ratio:4/3}.gallery-career{mix-blend-mode:screen}.gallery-digital{grid-column:2;aspect-ratio:3/4;width:74%!important;justify-self:end}
-.about-contact{padding:30px 0 36px;border-top:1px solid #efdebf70}
-.about-contact h2{font:900 clamp(47px,13vw,105px)/.86 Inter,"Arial Black",Arial,sans-serif;letter-spacing:-.085em;margin-bottom:24px}
-.about-contact a{display:block;width:fit-content;font-size:15px;padding:10px 0;overflow-wrap:anywhere}
-.copyright{font-size:11px;opacity:.7;margin-top:40px}
+.who-arrow{position:absolute;top:69%;left:50%;transform:translateX(-50%);width:116px;height:36px;display:flex;align-items:center;justify-content:space-between;z-index:4;color:var(--cream)}
+.who-arrow svg{width:28px;height:36px}
+.featured{background:var(--paper);color:var(--ink);padding:120px 0 0;overflow:hidden}
+.who-facts{text-align:center;position:relative}
+.who-kicker{font:900 44px/1.4 var(--heavy);letter-spacing:.03em;text-align:center;margin:0 auto 80px;white-space:nowrap}
+.fact-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:90px;text-align:center;padding:0 15px 140px}
+.fact{min-width:0;display:flex;flex-direction:column;align-items:center}
+.fact strong{display:block;font:900 140px/.8 var(--heavy);letter-spacing:-.095em;color:var(--bright);white-space:nowrap}
+.fact p{font:800 20px/1.5 var(--heavy);margin-top:8px;max-width:360px;text-wrap:balance}
+.who-story{width:100%;position:relative;isolation:isolate;padding:0 20px 80px;display:grid;grid-template-columns:minmax(0,1fr)}
+.story-title h2{font:800 32px/1.4 var(--heavy);letter-spacing:-.04em;text-transform:uppercase;margin:0 0 46px}
+.about-copy{display:block;width:100%;min-width:0;max-width:100%;justify-self:stretch;align-self:start;position:relative;z-index:3}
+.about-copy p{font:400 22px/1.4 Arial,"PingFang SC",sans-serif;letter-spacing:.02em;margin-bottom:22px}
+.who-cv{display:inline-flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid currentColor;min-height:44px;font-weight:700;font-size:13px;width:fit-content}
+.who-gallery{height:575px;position:relative;overflow:visible;margin-top:12px}
+.who-gallery a{display:block;position:absolute;overflow:hidden;transition:transform 700ms cubic-bezier(.22,.78,.22,1)}
+.who-gallery a:active{scale:.98}
+.who-gallery img{display:block;width:100%;height:100%;object-fit:contain}
+.gallery-space{width:120%;height:300px;left:-24%;top:58px;transform:rotate(-7deg);z-index:2}
+.gallery-sketch{width:65%;height:220px;left:38%;top:0;transform:rotate(8deg);z-index:1}
+.gallery-career{width:58%;height:150px;left:-7%;top:320px;transform:rotate(-5deg);mix-blend-mode:multiply;z-index:2}
+.gallery-digital{width:45%;height:240px;right:-8%;bottom:-16px;transform:rotate(8deg);z-index:3}
+.about-contact{height:800px;min-height:640px;background:var(--dark);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:134px 20px 65px;text-align:center;overflow:hidden}
+.about-contact h2{font:900 clamp(58px,15vw,100px)/.9 var(--heavy);letter-spacing:-.06em;color:#f0ce60;max-width:1020px;text-wrap:balance;margin:0 auto 10px}
+.about-contact .contact-lead{font:400 22px/1.4 Arial,"PingFang SC",sans-serif;letter-spacing:.02em;max-width:612px;margin:0 auto 64px}
+.contact-links{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;width:min(100%,440px)}
+.contact-links a{display:flex;align-items:center;justify-content:center;min-height:96px;padding:22px 15px;background:var(--paper);color:var(--dark);font:800 18px/1.4 var(--heavy);overflow-wrap:anywhere}
+.footer{height:411px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:40px 20px;text-align:center}
+.footer-logo{width:min(342px,100%);height:114px;display:grid;place-items:center;font:900 clamp(40px,12vw,63px)/.85 var(--heavy);letter-spacing:-.08em}
+.footer p{font-size:18px;line-height:1.4;letter-spacing:.02em}
+.footer-back{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--dark);color:var(--cream);font-size:27px}
 @media(min-width:760px){
-.who-opening{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,5vw,65px);padding:60px 0 110px}
-.about-title{font-size:clamp(106px,15vw,195px)}.about-frontispiece{height:clamp(340px,57vh,600px)}
-.fact-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(15px,3vw,35px)}
-.fact strong{font-size:clamp(63px,9vw,118px)}
-.who-story{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,75px)}
-.who-cv{grid-column:2}.who-gallery{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.gallery-space{grid-column:1;aspect-ratio:4/3}.gallery-sketch{grid-column:2}.gallery-digital{grid-column:2;aspect-ratio:4/3}
+.who-opening{height:100svh}
+.who-heading{top:31.33%;padding:0 20px}
+.about-title{font-size:clamp(105px,11.11vw,160px)}
+.who-heading p{font-size:32px;line-height:1.4}
+.about-frontispiece{width:min(63.5vw,915px);height:91%;top:-11.55%;right:-8%;opacity:1}
+.who-arrow{top:64.67%}
+.featured{padding-top:120px}
+.who-kicker{margin-bottom:134px}
+.fact-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1190px;margin:auto;gap:15px;padding:0 20px 206px}
+.fact strong{font-size:clamp(76px,9.1vw,140px)}
+.fact p{font-size:20px}
+.who-story{width:min(100%,1092px);margin:auto;padding:0 0 150px;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);column-gap:30px}
+.story-title{grid-column:1;grid-row:1}
+.story-title h2{margin-bottom:46px}
+.about-copy{grid-column:1;grid-row:2;max-width:617px}
+.who-cv{grid-column:1;grid-row:3}
+.who-gallery{grid-column:2;grid-row:1 / span 3;height:620px;margin-top:-110px}
+.gallery-space{width:100%;left:0;top:75px;height:310px}
+.gallery-sketch{width:63%;left:-5%;top:0;height:180px}
+.gallery-career{left:0;width:62%;height:190px;top:390px}
+.gallery-digital{right:-5%;width:38%;height:260px;bottom:0}
+.about-contact h2{font-size:100px}
+.contact-links{grid-template-columns:1fr 1fr;width:min(100%,920px);gap:26px}
 }
-@view-transition{navigation:auto}
-::view-transition-group(scene-work){animation-duration:.58s;animation-timing-function:cubic-bezier(.22,.78,.22,1)}
-::view-transition-old(root){animation:out .28s ease both}
-::view-transition-new(root){animation:in .45s ease both}
-@keyframes out{to{opacity:0}}@keyframes in{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){body:after{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}}
-</style></head><body class="scene-about-detail" data-scene-page="about"><header class="sitehead"><a class="standalone-home" href="scene-editorial-review-20261208.html#about" aria-label="返回原作品章节"><img src="media/nav-brand.svg" alt="maybe creator van"></a><span class="standalone-label">WHO??</span></header>
+@media(min-width:760px) and (max-width:1150px){.who-story{width:100%;padding-left:40px;padding-right:40px}}
+@media(max-width:375px){.who-heading p{font-size:29px}.fact strong{font-size:128px}.who-kicker{font-size:39px}}
+@view-transition{navigation:auto}::view-transition-group(scene-work){animation-duration:.58s;animation-timing-function:cubic-bezier(.22,.78,.22,1)}::view-transition-old(root){animation:out .28s ease both}::view-transition-new(root){animation:in .45s ease both}@keyframes out{to{opacity:0}}@keyframes in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:after{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}}
+</style></head><body class="scene-about-detail" data-scene-page="about"><header class="sitehead"><a class="standalone-home" href="scene-editorial-review-20261208.html#about" aria-label="返回原作品章节"><img src="media/nav-brand.svg" alt="maybe creator van"></a><a class="return-button" href="scene-editorial-review-20261208.html#about" aria-label="返回主页"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 14H6m7-7-7 7 7 7"/></svg></a></header>
 <main class="subpage" id="aboutPage">
-<section class="who-opening"><div class="who-heading"><h1 class="about-title">WHO<span>??</span></h1><p><b>FAIR QUESTION.</b> 建筑室内与跨媒介创意设计师。通过创意思维、审美判断与设计实践，把想法变成真实的成果。</p></div><div class="about-frontispiece"><img src="media/scene-review-about.webp" alt="樊江原始个人照片" fetchpriority="high"></div></section>
-<section class="who-facts"><h2 class="who-kicker">AT A GLANCE</h2><div class="fact-grid"><article class="fact"><strong>12<span>+</span></strong><p>YEARS OF DESIGN<small>年建筑室内及跨领域设计经验</small></p></article><article class="fact"><strong>18<span>+</span></strong><p>SELECTED PROJECTS<small>精选建筑室内作品</small></p></article><article class="fact"><strong>500<span>+</span></strong><p>HAND DRAWINGS<small>张手绘作品 · 持续更新中</small></p></article><article class="fact"><strong>3</strong><p>PERSONAL UI/UX PROJECTS<small>套完整个人 UI/UX 作品</small></p></article></div></section>
-<section class="who-story"><div class="story-title"><h2>Yeah,<br>it’s me.<br><span>Fan Jiang.</span></h2></div><article class="about-copy"><p>做过几种不同的工作，后来在建筑室内设计行业待了十二年。这些经历让我习惯先观察人、环境和实际需求，再考虑设计本身。</p><p>我喜欢手绘，也喜欢把想法变成看得见、用得上的东西。对我而言，AI 是原有工作方式的延伸，让我可以更自由地在空间、影像和数字产品之间尝试。</p><p>从室内设计到 Footprint Map，我发现自己感兴趣的不只是设计，而是从一个想法出发，亲手把它做出来。至于下一份工作叫什么，我想先保留一点可能性。</p></article><a class="who-cv" href="cv-scene-review-20261208.html?from=montage"><span>CV / 职业经历</span><span aria-hidden="true">↗</span></a></section>
-<section class="who-gallery" aria-label="设计实践图像组"><a href="https://online-porfolio.netlify.app/" class="gallery-space"><img src="media/portfolio-cover-poster.webp" alt="原始建筑室内设计作品预览" loading="lazy"></a><a href="sketchbook-scene-review-20261208.html?from=montage" class="gallery-sketch"><img src="sketchbook/bicycle.jpg" alt="原始骑行手绘作品" loading="lazy"></a><a href="cv-scene-review-20261208.html?from=montage" class="gallery-career"><img src="media/art0.svg" alt="职业经历手绘动画原稿" loading="lazy"></a><a href="https://fanbregas-netizen.github.io/travel-atlas-pages/v5-poi-zh-20261121/" class="gallery-digital"><img src="media/footprint-flow.webp" alt="Footprint Map 原始交互预览" loading="lazy"></a></section>
-<div class="about-contact" id="contact" role="region" aria-label="联系方式"><h2>Contact.</h2><a href="mailto:fanbregas@hotmail.com">fanbregas@hotmail.com</a><a href="tel:+8613764675823">+86 137-6467-5823</a><p class="copyright">© Fan Jiang / maybe creator van.</p></div>
+<section class="who-opening"><div class="who-heading"><h1 class="about-title">WHO??</h1><p><b>FAIR QUESTION.</b> 建筑室内与跨媒介创意设计师。以创意思维与审美判断，让想法成为真实的设计成果。</p></div><div class="about-frontispiece"><img src="media/scene-review-about.webp" alt="樊江原始个人照片" fetchpriority="high"></div><a class="who-arrow" href="#glance" aria-label="向下浏览"><svg viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2v29M3 20l11 12 11-12"/></svg><svg viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2v29M3 20l11 12 11-12"/></svg><svg viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2v29M3 20l11 12 11-12"/></svg></a></section>
+<section class="featured" id="glance"><div class="who-facts"><h2 class="who-kicker">AT A GLANCE</h2><div class="fact-grid"><article class="fact"><strong>12+</strong><p>年建筑室内及跨领域设计经验</p></article><article class="fact"><strong>18+</strong><p>精选建筑室内作品</p></article><article class="fact"><strong>500+</strong><p>张手绘作品 · 持续更新中</p></article><article class="fact"><strong>3</strong><p>套完整个人 UI/UX 作品</p></article></div></div>
+<div class="who-story"><div class="story-title"><h2>YEAH, IT'S ME.<br>FAN JIANG.</h2></div><article class="about-copy"><p>做过几种不同的工作，后来在建筑室内设计行业待了十二年。这些经历让我习惯先观察人、环境和实际需求，再考虑设计本身。</p><p>我喜欢手绘，也喜欢把想法变成看得见、用得上的东西。对我而言，AI 是原有工作方式的延伸，让我可以更自由地在空间、影像和数字产品之间尝试。</p><p>从室内设计到 Footprint Map，我发现自己感兴趣的不只是设计，而是从一个想法出发，亲手把它做出来。至于下一份工作叫什么，我想先保留一点可能性。</p></article><a class="who-cv" href="cv-scene-review-20261208.html?from=montage"><span>CV / 职业经历</span><span aria-hidden="true">↗</span></a>
+<div class="who-gallery" aria-label="原始设计作品拼贴"><a href="https://online-porfolio.netlify.app/" class="gallery-space"><img src="media/portfolio-cover-poster.webp" alt="原始建筑室内设计作品预览" loading="lazy"></a><a href="sketchbook-scene-review-20261208.html?from=montage" class="gallery-sketch"><img src="sketchbook/bicycle.jpg" alt="原始骑行手绘作品" loading="lazy"></a><a href="cv-scene-review-20261208.html?from=montage" class="gallery-career"><img src="media/art0.svg" alt="职业经历手绘动画原稿" loading="lazy"></a><a href="https://fanbregas-netizen.github.io/travel-atlas-pages/v5-poi-zh-20261121/" class="gallery-digital"><img src="media/footprint-flow.webp" alt="Footprint Map 原始交互预览" loading="lazy"></a></div></div></section>
+<div class="about-contact" id="contact" role="region" aria-label="联系方式"><h2>LET'S<br>TALK.</h2><p class="contact-lead">关于设计、创意或下一次合作。</p><div class="contact-links"><a href="mailto:fanbregas@hotmail.com">fanbregas@hotmail.com</a><a href="tel:+8613764675823">+86 137-6467-5823</a></div></div>
+<section class="footer"><div class="footer-logo">maybe<br>creator van.</div><a class="footer-back" href="scene-editorial-review-20261208.html#about" aria-label="返回原主页">←</a><p>© Fan Jiang</p></section>
 </main><script>(()=>{'use strict';const mode=document.body.dataset.scenePage,key='van-scene-return-v5',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const targetFor=id=>mode==='index'?document.querySelector('#'+id+' .work'):mode==='about'?document.querySelector('.about-frontispiece img'):mode==='cv'?document.querySelector('#hotel .art'):null;function read(){try{return JSON.parse(sessionStorage.getItem(key)||'null')}catch{return null}}function save(id){try{sessionStorage.setItem(key,JSON.stringify({id,scroll:scrollY,stamp:Date.now()}))}catch{}}function valid(r){return r&&['cv','about'].includes(r.id)&&Date.now()-r.stamp<1800000}function restore(){if(mode!=='index')return;const r=read(),id=location.hash.slice(1);if(valid(r)&&r.id===id){const n=document.getElementById(id);if(n){const y=n.offsetTop;scrollTo({top:Math.max(y-40,Math.min(y+n.offsetHeight-100,r.scroll)),behavior:'instant'});document.documentElement.dataset.returnedTo=id}}}function guardTransition(t){if(!t)return;for(const promise of [t.ready,t.updateCallbackDone,t.finished])promise?.catch(()=>{})}function share(node,t){guardTransition(t);if(!node||!t||reduce)return;node.style.viewTransitionName='scene-work';t.finished.catch(()=>{}).finally(()=>node.style.removeProperty('view-transition-name'))}if(mode==='index'){document.querySelectorAll('.chapter .work').forEach(a=>a.addEventListener('click',e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;const id=a.closest('.chapter').id;if(['cv','about'].includes(id))save(id)}));if(location.hash)requestAnimationFrame(()=>requestAnimationFrame(restore))}addEventListener('pageswap',e=>{guardTransition(e.viewTransition);const r=read(),dest=e.activation?.entry?.url||'';if(!valid(r)||!e.viewTransition)return;if(mode==='index'&&dest.includes(r.id+'-scene-review'))share(targetFor(r.id),e.viewTransition);else if(mode===r.id&&dest.includes('scene-editorial-review-20261208.html'))share(targetFor(r.id),e.viewTransition)});addEventListener('pagereveal',e=>{guardTransition(e.viewTransition);const r=read();if(!valid(r))return;if(mode==='index'&&location.hash.slice(1)===r.id){restore();share(targetFor(r.id),e.viewTransition)}else if(mode===r.id&&new URLSearchParams(location.search).get('from')==='montage')share(targetFor(r.id),e.viewTransition)});addEventListener('pageshow',e=>{if(mode==='index'&&e.persisted&&location.hash)restore()})})();</script></body></html>
