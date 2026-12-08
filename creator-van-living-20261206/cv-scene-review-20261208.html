@@ -151,4 +151,26 @@ body .sitehead a:active{scale:.92}
 }
 @media(max-width:360px){.scene-cv-detail #story section:not(#signature) .career-title{font-size:12vw!important}}
 @media(max-height:520px) and (orientation:landscape){.scene-cv-detail #story section:not(#signature){padding-block:32px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.scene-cv-detail #story section:not(#signature) .career-title{font-size:clamp(40px,12vh,80px)!important}.scene-cv-detail #story #hotel .career-title{font-size:clamp(85px,28vh,180px)!important}.scene-cv-detail #story section:not(#signature) .art{height:62svh!important}}
+</style><style>/* 04F: one motion language, quiet chapter-specific stock. */
+:root{--detail-ease:cubic-bezier(.22,.78,.22,1);--detail-press:180ms;--detail-settle:380ms}
+body .sitehead a{transition:scale var(--detail-press) var(--detail-ease)}
+::view-transition-group(root){animation-duration:420ms;animation-timing-function:var(--detail-ease)}
+::view-transition-old(root){animation:detail-out 300ms var(--detail-ease) both}
+::view-transition-new(root){animation:detail-in 420ms var(--detail-ease) both}
+@keyframes detail-out{to{opacity:0}}
+@keyframes detail-in{from{opacity:0}}
+/* No scrolling proxy: native momentum is always in control. Static fine-grain
+   on detail pages avoids full-window background-position repaint per frame. */
+body::before,body::after{animation:none!important}
+@media(prefers-reduced-motion:reduce){body .sitehead a{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}}
+
+:root{--blue:#414f5a;--van-blue:#414f5a}
+html,body{background:#414f5a!important}
+html{scroll-snap-type:y proximity;scroll-behavior:auto}
+.scene-cv-detail #story section{scroll-snap-stop:normal}
+.scene-cv-detail #story .career-meta .scene-play{transition:scale var(--detail-press) var(--detail-ease)}
+.scene-cv-detail #story .career-meta .scene-play:active{scale:.92}
+.scene-cv-detail #story #signature .panel{background:transparent}
+@media(pointer:coarse){html{scroll-snap-type:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none!important}}
 </style></body></html>

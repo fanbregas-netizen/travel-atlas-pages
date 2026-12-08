@@ -81,4 +81,27 @@ html{scroll-behavior:smooth}body:after{animation:van-crt-register 1s steps(1,end
 @media(min-width:760px){#aboutPage .about-title{font-size:clamp(85px,11vw,168px)}#aboutPage .fact-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:90px 50px}#aboutPage .fact:nth-child(even){text-align:left}#aboutPage .fact strong{font-size:clamp(100px,15vw,185px)}}
 @media(max-width:360px){#aboutPage .about-title{font-size:13.1vw}#aboutPage .fact strong{font-size:33vw}}
 @media(prefers-reduced-motion:reduce){body:after{animation:none!important}html{scroll-behavior:auto}}
-</style><style>#aboutPage #red-contact .red-brand-mark{width:44px;height:44px;fill:none;stroke:none}#aboutPage #red-contact .red-brand-mark g path{fill:none;stroke:#171717;stroke-width:.48;stroke-linejoin:round;stroke-linecap:round}#aboutPage #red-contact .red-brand-mark .red-ink{fill:none;stroke:#171717;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}</style></body></html>
+</style><style>#aboutPage #red-contact .red-brand-mark{width:44px;height:44px;fill:none;stroke:none}#aboutPage #red-contact .red-brand-mark g path{fill:none;stroke:#171717;stroke-width:.48;stroke-linejoin:round;stroke-linecap:round}#aboutPage #red-contact .red-brand-mark .red-ink{fill:none;stroke:#171717;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}</style><style>/* 04F: one motion language, quiet chapter-specific stock. */
+:root{--detail-ease:cubic-bezier(.22,.78,.22,1);--detail-press:180ms;--detail-settle:380ms}
+body .sitehead a{transition:scale var(--detail-press) var(--detail-ease)}
+::view-transition-group(root){animation-duration:420ms;animation-timing-function:var(--detail-ease)}
+::view-transition-old(root){animation:detail-out 300ms var(--detail-ease) both}
+::view-transition-new(root){animation:detail-in 420ms var(--detail-ease) both}
+@keyframes detail-out{to{opacity:0}}
+@keyframes detail-in{from{opacity:0}}
+/* No scrolling proxy: native momentum is always in control. Static fine-grain
+   on detail pages avoids full-window background-position repaint per frame. */
+body::before,body::after{animation:none!important}
+@media(prefers-reduced-motion:reduce){body .sitehead a{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}}
+
+:root{--blue:#d8cbbb;--cream:#28383d;--accent:#9b402e}
+html,body{background:#d8cbbb!important;color:var(--cream);scroll-behavior:auto}
+body:after{opacity:.36}
+#aboutPage .about-title span:nth-child(-n+2),#aboutPage .fact strong,#aboutPage .facts .who-kicker,#aboutPage .contact h2{color:var(--cream)}
+#aboutPage .about-title span:nth-child(n+3){color:var(--accent)}
+#aboutPage .contact{border-top-color:#28383d45}
+#aboutPage .contact-icons .contact-icon{color:#171717;transition:transform var(--detail-press) var(--detail-ease)}
+#aboutPage .contact-icons .contact-icon:hover{background:transparent}
+#aboutPage .contact-icons .contact-icon:active{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){#aboutPage .contact-icons .contact-icon{transition:none!important}}
+</style></body></html>

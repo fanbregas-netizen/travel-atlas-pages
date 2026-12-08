@@ -535,3 +535,9 @@ html.intro-preflight #home::after,body.intro-running #home::after{animation-play
 @media(max-height:600px) and (orientation:landscape){
  #book .chapter.map{height:96svh;--trim-top:2svh}
 }
+
+/* 04F: stable native scroll, linear finger tracking, bounded settlement. */
+#menu,#menu-shade,#book{--sheet-settle:cubic-bezier(.22,.78,.22,1)}
+#menu.spring-back,#menu-edge.spring-back{transition-timing-function:cubic-bezier(.22,.78,.22,1)}
+#menu .menu-symbol{transition-timing-function:cubic-bezier(.22,.78,.22,1)}
+body.sheet-dragging #menu,body.sheet-dragging #menu-edge,body.sheet-dragging #book,body.sheet-dragging #menu-shade{transition:none!important}
