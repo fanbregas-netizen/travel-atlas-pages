@@ -156,3 +156,19 @@ body.intro-running .cover-down,body.intro-running #replay-opening,body.intro-run
 #sheet-handle i{pointer-events:none}
 #menu.dragging{overflow:hidden;touch-action:none}
 #menu-toggle svg{pointer-events:none}
+
+/* Stage 01: one continuous cover, same title and original moving artwork. */
+#home .opening-curtain{display:none;position:absolute;z-index:4;top:0;left:50%;width:100vw;height:115%;pointer-events:none;transform:translate3d(-50%,0,0);background:linear-gradient(to bottom,#172c3b 0%,#172c3b 87%,#172c3b00 100%)}
+#home .lettering{z-index:5}
+html.intro-preflight #home .opening-curtain,body.intro-running #home .opening-curtain{display:block}
+html.intro-preflight #home .lettering text{opacity:0}
+body.intro-running #home{background-color:var(--sky);transition:none!important}
+body.intro-running #home .lettering text{animation:cover-type-arrive 560ms cubic-bezier(.16,.78,.24,1) both}
+body.intro-running #home .lettering text:nth-of-type(2){animation-delay:120ms}
+body.intro-running #home .lettering text:nth-of-type(3){animation-delay:245ms}
+@keyframes cover-type-arrive{0%{opacity:0;translate:0 22px}35%{opacity:1}100%{opacity:1;translate:0 0}}
+body.intro-running.exposing #home .opening-curtain{animation:cover-curtain 1320ms cubic-bezier(.36,.05,.2,1) both}
+@keyframes cover-curtain{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(-50%,-105%,0)}}
+body.intro-running.exposing #home .landscape{opacity:1;filter:none;transition:none!important;transform-origin:50% 100%;animation:cover-camera 1320ms cubic-bezier(.2,.68,.22,1) both}
+@keyframes cover-camera{from{scale:1.065;translate:0 14px}to{scale:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#home .opening-curtain{display:none!important}body.intro-running #home .lettering text,body.intro-running.exposing #home .landscape{animation:none!important}}
