@@ -104,4 +104,13 @@ body:after{opacity:.36}
 #aboutPage .contact-icons .contact-icon:hover{background:transparent}
 #aboutPage .contact-icons .contact-icon:active{transform:scale(.92)}
 @media(prefers-reduced-motion:reduce){#aboutPage .contact-icons .contact-icon{transition:none!important}}
+</style><style>/* Restore home analogue register movement without altering palette. */
+@keyframes detail-crt-register{0%,100%{background-position:0 0,0 0}20%{background-position:17px -13px,0 0}40%{background-position:-23px 9px,0 0}60%{background-position:11px 25px,0 0}80%{background-position:-7px -19px,0 0}}
+@media(prefers-reduced-motion:no-preference){body::after{animation:detail-crt-register 1s steps(1,end) infinite!important}}
+
+:root{--cream:#465359;--accent:#a15d4d}
+#aboutPage .contact{border-top-color:#46535945}
+#aboutPage .contact-icons .contact-icon{color:#171717}
+#aboutPage .contact-icons .contact-icon svg{width:44px;height:44px}
+#aboutPage #red-contact .red-brand-mark{width:44px;height:44px;transform:scale(.86);transform-origin:center}
 </style></body></html>

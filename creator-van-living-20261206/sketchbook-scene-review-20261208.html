@@ -238,4 +238,7 @@ html,body{background:#46554e!important;scroll-behavior:auto}
 #sketchbookPage .archive-wall[data-density="1"] .archive-work>button{transition:transform var(--detail-settle) var(--detail-ease)}
 #sketchbookPage .gallery-tools button{transition:opacity var(--detail-press),transform var(--detail-press) var(--detail-ease)}
 @media(prefers-reduced-motion:reduce){#sketchbookPage .archive-work>button,#sketchbookPage .gallery-tools button{transition:none!important}}
+</style><style>/* Restore home analogue register movement without altering palette. */
+@keyframes detail-crt-register{0%,100%{background-position:0 0,0 0}20%{background-position:17px -13px,0 0}40%{background-position:-23px 9px,0 0}60%{background-position:11px 25px,0 0}80%{background-position:-7px -19px,0 0}}
+@media(prefers-reduced-motion:no-preference){body::before{animation:detail-crt-register 1s steps(1,end) infinite!important}}
 </style></body></html>
