@@ -505,3 +505,16 @@ html.intro-preflight #home::after,body.intro-running #home::after{
 html.intro-preflight #home::after,body.intro-running #home::after{animation-play-state:paused}
 #menu{background-image:var(--van-crt),var(--van-crt-lines);background-size:192px 192px,100% 3px;background-blend-mode:soft-light,normal}
 @media(prefers-reduced-motion:reduce){#book .chapter::after,#home::after{animation:none!important}}
+
+/* 04D: portrait as a magazine cover; no secondary caption. Only About chapter. */
+#book .about .about-credit{display:none!important}
+#book .about .portrait{left:7%;top:9%;width:99%;height:80%;--tilt:5deg;z-index:3}
+#book .about .portrait img{object-fit:contain;object-position:center}
+#book .about .lettering{left:0;top:0;width:100%;height:100%;z-index:4}
+#book .about .lettering text{transform:translate(0,405px) rotate(-7deg) scale(1.03,1.13);transform-origin:50% 50%;fill:var(--cream);stroke:var(--cream);stroke-width:2px;paint-order:stroke fill}
+@media(min-width:720px) and (orientation:landscape){
+ #book .about .scene{width:min(100%,130svh)}
+ #book .about .portrait{left:32%;top:0;width:68%;height:98%;--tilt:5deg}
+ #book .about .lettering{left:0;top:0;width:86%;height:100%}
+ #book .about .lettering text{transform:translate(0,380px) rotate(-7deg) scale(1.05,1.13)}
+}
