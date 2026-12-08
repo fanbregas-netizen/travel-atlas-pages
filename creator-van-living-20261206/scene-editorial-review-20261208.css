@@ -454,3 +454,34 @@ html.intro-preflight #home::after,body.intro-running #home::after{animation-play
  #book .about .about-credit{left:6.15%;bottom:19%;max-width:38%}
 }
 /* The scroll position remains native; only the depth layers are damped in JS. */
+
+/* 04B: use the actual animated sky from the original home GIF.
+   The upper 22% is the clear sky band; the landscape never enters the crop.
+   Keep the source GIF intact and keep the existing opening registration. */
+#book .chapter::after,#home::after{
+  animation:none;
+  background-image:var(--original-sky,none),url('home-paper-pigment.svg');
+  background-size:100% 460%,280px 280px;
+  background-position:center top,0 var(--paper-offset,0px);
+  background-repeat:no-repeat,repeat;
+  background-blend-mode:normal;
+  opacity:.37;
+}
+#home::after{opacity:.32}
+#book #cv::after{background-position:center top,0 calc(-100svh)}
+#book .chapter:not(.cv)::after{background-position:center top,0 var(--paper-offset,0px)}
+html.intro-preflight #home::after,body.intro-running #home::after{
+  background-image:url('home-paper-pigment.svg');
+  background-size:280px 280px;opacity:.52;
+}
+#menu{
+  background-color:#dedddb;color:#242424;
+  background-image:url('home-paper-pigment.svg');background-size:240px 240px;
+  background-blend-mode:soft-light;animation:none;
+}
+#menu::before{background:linear-gradient(174deg,#ffffff80 0%,#ffffff18 1.1%,transparent 3.2%,transparent 98%,#0000000e 100%)}
+#menu .menu-list a,#menu .menu-list a[aria-current=true],#menu-close{color:#252525}
+#menu .menu-list a[aria-current=true]::after{background:#252525}
+#menu .sheet-handle i{background:#777}
+#menu-edge{background:#1d1d1d;opacity:.17}
+#menu .menu-list a:focus-visible,#menu-close:focus-visible{outline-color:#333}
