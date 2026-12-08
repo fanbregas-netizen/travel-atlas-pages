@@ -485,3 +485,23 @@ html.intro-preflight #home::after,body.intro-running #home::after{
 #menu .sheet-handle i{background:#777}
 #menu-edge{background:#1d1d1d;opacity:.17}
 #menu .menu-list a:focus-visible,#menu-close:focus-visible{outline-color:#333}
+
+/* Shared analogue television texture. Local monochrome noise; no external media or brightness flashing. */
+:root{--van-crt:url("crt-grain-20261208.svg");--van-crt-lines:repeating-linear-gradient(to bottom,transparent 0px,transparent 2px,rgba(18,32,45,.13) 2px,rgba(18,32,45,.13) 3px);--van-crt-opacity:.53}
+@keyframes van-crt-register{0%,100%{background-position:0 0,0 0}20%{background-position:17px -13px,0 0}40%{background-position:-23px 9px,0 0}60%{background-position:11px 25px,0 0}80%{background-position:-7px -19px,0 0}}
+
+/* 04C — background only. Retain the original landscape GIF, opening, type, layout and gestures. */
+#book .chapter::after,#home::after,html.intro-preflight #home::after,body.intro-running #home::after{
+  background-image:var(--van-crt),var(--van-crt-lines);
+  background-size:192px 192px,100% 3px;
+  background-repeat:repeat;
+  background-position:0 0,0 0;
+  background-blend-mode:normal;
+  mix-blend-mode:soft-light;
+  opacity:var(--van-crt-opacity);
+  animation:van-crt-register 1s steps(1,end) infinite;
+  pointer-events:none;
+}
+html.intro-preflight #home::after,body.intro-running #home::after{animation-play-state:paused}
+#menu{background-image:var(--van-crt),var(--van-crt-lines);background-size:192px 192px,100% 3px;background-blend-mode:soft-light,normal}
+@media(prefers-reduced-motion:reduce){#book .chapter::after,#home::after{animation:none!important}}
