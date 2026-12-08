@@ -297,18 +297,6 @@ body.sheet-dragging #book{transition:none!important}
 #book .chapter .work .surface:after{transition:opacity 420ms ease-out}
 @media(prefers-reduced-motion:reduce){#menu,#menu-shade,#book,#book .chapter .work{transition:none!important}}
 
-/* 03A: precisely cut editorial index cards; keep the established drawer mechanics. */
-#menu{border-radius:0;clip-path:polygon(0 15px,calc(100% - 24px) 0,100% 21px,100% 100%,0 100%);background-image:url('home-paper-pigment.svg');background-size:280px 280px}
-#menu .menu-list{gap:9px 9px}
-#menu .menu-list a{position:relative;isolation:isolate;padding:8px 4px;gap:8px;min-height:90px;--card-cut:polygon(0 8px,calc(100% - 12px) 0,100% 12px,100% calc(100% - 7px),8px 100%,0 calc(100% - 8px))}
-#menu .menu-list a::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;clip-path:var(--card-cut);background:#efdebf30;transition:background .28s ease,scale .28s ease}
-#menu .menu-list a::after{content:"";position:absolute;inset:1px;z-index:-1;pointer-events:none;clip-path:var(--card-cut);background:#50728b;transition:background .28s ease,scale .28s ease}
-#menu .menu-list a:nth-child(even){--card-cut:polygon(10px 0,100% 5px,100% calc(100% - 12px),calc(100% - 10px) 100%,0 calc(100% - 4px),0 10px)}
-#menu .menu-list a[aria-current=true]::before{background:#f2b097a0}
-#menu .menu-list a[aria-current=true]::after{background:#43647d}
-#menu .menu-list a:active::before,#menu .menu-list a:active::after{scale:.97}
-#menu .menu-list a .menu-symbol{width:43px;height:43px}
-@media(max-height:650px){#menu .menu-list a{min-height:76px;padding:5px 3px;gap:5px}#menu .menu-list a .menu-symbol{width:36px;height:36px}}
 /* Continuous paper field between home and CV: no hard horizontal strip.
    The original GIF is unchanged; blend only its outer bottom edge. */
 #home{
@@ -326,21 +314,6 @@ body.sheet-dragging #book{transition:none!important}
 #book #cv .unit img,#book #cv .unit video{background:transparent;mix-blend-mode:screen}
 #book #cv .surface:after{display:none}
 
-/* 03B: refine the paper cut silhouette rather than adding more decoration. */
-#menu{clip-path:polygon(0 10px,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);padding-top:5px}
-#menu .menu-list{gap:10px 10px}
-#menu .menu-list a{
-  --card-cut:polygon(0 6px,calc(100% - 12px) 0,100% 12px,100% 100%,0 calc(100% - 5px));
-  padding:10px 4px;min-height:94px;gap:9px;
-}
-#menu .menu-list a:nth-child(even){--card-cut:polygon(10px 0,100% 4px,100% calc(100% - 11px),calc(100% - 10px) 100%,0 100%,0 10px)}
-#menu .menu-list a::before{background:#efdebf26}
-#menu .menu-list a::after{background:linear-gradient(145deg,#56768d,#4d6d85);inset:1px}
-#menu .menu-list a[aria-current=true]::before{background:#f2b09780}
-#menu .menu-list a[aria-current=true]::after{background:linear-gradient(145deg,#496a82,#44647c)}
-#menu .menu-list a .menu-symbol{width:40px;height:40px}
-#menu .menu-list a span{font-size:11px;line-height:1.2;letter-spacing:0}
-@media(max-height:650px){#menu .menu-list{gap:7px}#menu .menu-list a{min-height:76px;padding:5px 3px;gap:5px}#menu .menu-list a .menu-symbol{width:35px;height:35px}}
 /* Preserve the B3 opening. Only after it completes, hand the scene over to CV
    with scroll-linked, reversible motion. No timers and no artificial snap. */
 body.revealed:not(.intro-running) #home .landscape{opacity:var(--street-exit,1);transition:none!important}
@@ -355,4 +328,30 @@ body.revealed:not(.intro-running) #book #cv .work{opacity:var(--cv-arrive,1);tra
 #book #cv .surface,#book #cv .unit,#book #cv .unit img,#book #cv .unit video{mix-blend-mode:normal}
 @media(prefers-reduced-motion:reduce){
 body.revealed:not(.intro-running) #home .landscape,body.revealed:not(.intro-running) #book #cv .lettering,body.revealed:not(.intro-running) #book #cv .work{opacity:1;translate:none}
+}
+
+/* 03C: the index is a single cut-paper sheet, not six outlined tiles.
+   A single diagonal edge and an open grid carry the original editorial language. */
+#menu{
+  border-radius:0;
+  clip-path:polygon(0 13px,100% 0,100% 100%,0 100%);
+  background-color:#557690;background-image:url('home-paper-pigment.svg');
+  background-size:280px 280px;background-blend-mode:soft-light;
+  padding-top:12px;box-shadow:none;
+}
+#menu .menu-top{height:38px}
+#menu .menu-list{gap:12px 8px;margin:14px auto 22px}
+#menu .menu-list a{position:relative;min-height:82px;gap:8px;padding:5px 0;letter-spacing:0;font-weight:500}
+#menu .menu-list a .menu-symbol{width:42px;height:42px}
+#menu .menu-list a span{line-height:1.18}
+#menu .menu-list a[aria-current=true]{color:#f2b097}
+#menu .menu-list a[aria-current=true]::after{
+  content:"";position:absolute;width:14px;height:1px;background:currentColor;
+  bottom:0;left:calc(50% - 7px);pointer-events:none;transform:rotate(-5deg);
+}
+@media(max-height:650px){
+  #menu{padding-top:10px}
+  #menu .menu-list{gap:5px 6px;margin:8px auto 15px}
+  #menu .menu-list a{min-height:68px;gap:5px;padding:3px 0}
+  #menu .menu-list a .menu-symbol{width:34px;height:34px}
 }
