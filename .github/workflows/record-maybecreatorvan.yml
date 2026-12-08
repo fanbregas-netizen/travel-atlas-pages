@@ -1,4 +1,4 @@
-name: Record maybecreatorvan public website
+name: Record maybecreatorvan high-resolution website
 on:
   push:
     branches: [maybecreatorvan-showcase-20261208]
@@ -20,6 +20,7 @@ jobs:
           npx playwright install --with-deps chromium
           if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
           ffmpeg -version | head -n 1
+          if ! command -v Xvfb >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y xvfb; fi
       - name: Prepare audio capture
         continue-on-error: true
         run: |
@@ -29,24 +30,27 @@ jobs:
           pactl set-default-sink van_capture
           echo "CAPTURE_AUDIO=1" >> "$GITHUB_ENV"
       - name: Record actual published website
-        run: node record-maybecreatorvan.cjs
+        run: |
+          xvfb-run -a -s '-screen 0 1170x2532x24 -nolisten tcp' node record-maybecreatorvan.cjs
       - name: Encode and verify MP4
         run: |
           if test -s recording/site-audio.m4a; then
-            ffmpeg -y -i recording/tour.webm -i recording/site-audio.m4a -map 0:v -map 1:a -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart maybecreatorvan.mp4
+            ffmpeg -y -i recording/tour-highres.mkv -i recording/site-audio.m4a -map 0:v -map 1:a -c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart maybecreatorvan-hires.mp4
           else
-            ffmpeg -y -i recording/tour.webm -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p -movflags +faststart maybecreatorvan.mp4
+            ffmpeg -y -i recording/tour-highres.mkv -c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -movflags +faststart maybecreatorvan-hires.mp4
           fi
-          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of json maybecreatorvan.mp4
-          test -s maybecreatorvan.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of json maybecreatorvan-hires.mp4
+          test -s maybecreatorvan-hires.mp4
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 maybecreatorvan-hires.mp4)" = '1170,2532'
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 maybecreatorvan-hires.mp4)" = h264
       - uses: actions/upload-artifact@v4
         with:
-          name: maybecreatorvan-screen-recording
-          path: maybecreatorvan.mp4
+          name: maybecreatorvan-high-resolution
+          path: maybecreatorvan-hires.mp4
       - name: Save MP4 on independent recording branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add maybecreatorvan.mp4
-          git commit -m "Add actual maybecreatorvan website showcase recording"
+          git add maybecreatorvan-hires.mp4
+          git commit -m "Add native high-resolution maybecreatorvan recording"
           git push origin HEAD:maybecreatorvan-showcase-20261208
