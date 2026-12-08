@@ -541,3 +541,8 @@ html.intro-preflight #home::after,body.intro-running #home::after{animation-play
 #menu.spring-back,#menu-edge.spring-back{transition-timing-function:cubic-bezier(.22,.78,.22,1)}
 #menu .menu-symbol{transition-timing-function:cubic-bezier(.22,.78,.22,1)}
 body.sheet-dragging #menu,body.sheet-dragging #menu-edge,body.sheet-dragging #book,body.sheet-dragging #menu-shade{transition:none!important}
+
+/* 04H — film-title trial. True transparent counters, same bold letterforms,
+   original sky/street scene visible through the outline. van. stays solid. */
+#home .lettering text.film-outline{fill:none;stroke:var(--cream);stroke-width:3.7px;stroke-linejoin:round;stroke-linecap:round;paint-order:normal}
+@media(max-width:420px){#home .lettering text.film-outline{stroke-width:4.2px}}
