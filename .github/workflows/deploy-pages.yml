@@ -733,6 +733,50 @@ jobs:
           /tmp/van-scene-venv/bin/python _site/creator-van-living-20261206/build-scene-review.py _site/creator-van-living-20261206
           test -s _site/creator-van-living-20261206/media/scene-review-about.webp
           node --check _site/creator-van-living-20261206/scene-editorial-review-20261208.js
+      - name: Publish maybecreatorvan branded entrance
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE='_site/creator-van-living-20261206'
+          DEST='_site/maybecreatorvan'
+          mkdir -p "$DEST"
+          # Reuse the approved site, including generated portrait and mask assets.
+          cp -R "$SOURCE/media" "$SOURCE/sketchbook" "$DEST/"
+          for file in scene-editorial-review-20261208.html scene-editorial-review-20261208.css scene-editorial-review-20261208.js cv-scene-review-20261208.html sketchbook-scene-review-20261208.html about-scene-review-20261208.html scene-subpages-20261208.css kinetic-seamless.css kinetic-art-motion.svg crt-grain-20261208.svg paper-grain.svg home-paper-pigment.svg; do
+            cp "$SOURCE/$file" "$DEST/$file"
+          done
+          python3 - <<'PYVAN'
+          from pathlib import Path
+          root=Path('_site/maybecreatorvan')
+          src=root/'scene-editorial-review-20261208.html'
+          html=src.read_text()
+          old='p.get("transition")==="rise"'
+          assert old in html
+          html=html.replace(old,'(p.get("transition")||"rise")==="rise"',1)
+          html=html.replace('<title>maybe creator van. — Scene Editorial</title>','<title>maybecreatorvan</title>',1)
+          (root/'index.html').write_text(html)
+          src.write_text(html)
+          js=root/'scene-editorial-review-20261208.js'
+          code=js.read_text()
+          old="new URLSearchParams(location.search).get('transition')==='rise'"
+          assert old in code
+          js.write_text(code.replace(old,"(new URLSearchParams(location.search).get('transition')||'rise')==='rise'",1))
+          # Keep the branded path on each explicit Home action, replaying the approved opening.
+          for name in ('cv','sketchbook','about'):
+              p=root/(name+'-scene-review-20261208.html')
+              text=p.read_text()
+              assert 'scene-editorial-review-20261208.html?intro=1' in text
+              text=text.replace('scene-editorial-review-20261208.html?intro=1&amp;transition=rise','./')
+              text=text.replace('scene-editorial-review-20261208.html?intro=1&transition=rise','./')
+              p.write_text(text)
+          PYVAN
+          node --check "$DEST/scene-editorial-review-20261208.js"
+          test -s "$DEST/media/scene-review-about.webp"
+          test -s "$DEST/media/scene-review-sketch-mask.png"
+          test -s "$DEST/media/hotel.m4a"
+          test -s "$DEST/sketchbook/bicycle-display.mp4"
+          cmp "$SOURCE/scene-editorial-review-20261208.css" "$DEST/scene-editorial-review-20261208.css"
+          cmp index.html _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -840,3 +884,14 @@ jobs:
             curl -fsSL --retry 10 --retry-delay 2 --retry-all-errors --max-time 25 "${BASE}/${file}?release=${GITHUB_SHA}" -o /tmp/van-live-scene
             cmp "_site/creator-van-living-20261206/${file}" /tmp/van-live-scene
           done
+
+      - name: Verify LIVE maybecreatorvan entrance and approved pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE='https://fanbregas-netizen.github.io/travel-atlas-pages/maybecreatorvan'
+          for file in index.html scene-editorial-review-20261208.css scene-editorial-review-20261208.js cv-scene-review-20261208.html sketchbook-scene-review-20261208.html about-scene-review-20261208.html media/hotel.m4a media/scene-review-about.webp; do
+            curl -fsSL --retry 12 --retry-delay 2 --retry-all-errors --max-time 25 "${BASE}/${file}?release=${GITHUB_SHA}" -o /tmp/maybecreatorvan-live
+            cmp "_site/maybecreatorvan/${file}" /tmp/maybecreatorvan-live
+          done
+          echo 'PASS: maybecreatorvan branded website matches deployed assets'
