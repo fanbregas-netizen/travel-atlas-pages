@@ -93,3 +93,34 @@ body.intro-running #home .lettering,html.intro-preflight #home .lettering{transf
 #skip{transition:opacity .3s ease}
 @media(max-height:600px) and (orientation:landscape){#book .chapter:not(.about) .scene,#book .chapter.map .scene{width:min(100%,100svh)}}
 @media(prefers-reduced-motion:reduce){#book .chapter .work,#book .chapter .lettering,#home .lettering{--travel:0!important}#home,#home .landscape,#replay-opening{transition:none!important}}
+
+/* Editorial continuity, not a replica: authored image, irregular type registration,
+   subtle paper grain, existing chapter and drawer mechanics. */
+:root{--blue:#557690;--sky:#6d86a1;--cream:#efdebf}
+#home{background-color:var(--sky);background-image:radial-gradient(ellipse at 40% 15%,#ffffff0b,transparent 68%)}
+.hero:after,.chapter:after{background-image:url('paper-grain.svg');background-size:190px 190px;opacity:.24;mix-blend-mode:soft-light}
+#home:after{opacity:.19}
+#home .landscape img{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 20%);mask-image:linear-gradient(to bottom,transparent 0%,#000 20%)}
+#home .lettering text{transform-box:fill-box;transform-origin:50% 50%}
+#home .lettering text:nth-of-type(1){transform:rotate(-1.2deg)}
+#home .lettering text:nth-of-type(2){transform:rotate(.5deg)}
+#home .lettering text:nth-of-type(3){transform:rotate(-1.1deg)}
+#book .chapter .lettering text{transform-box:fill-box;transform-origin:50% 50%}
+#book .cv .lettering text{transform:rotate(-2deg)}
+#book .portfolio .lettering text:nth-of-type(1){transform:rotate(-1.5deg)}
+#book .portfolio .lettering text:nth-of-type(2){transform:rotate(1deg)}
+#book .map .lettering text:nth-of-type(2){transform:rotate(-2deg)}
+#book .sketch .lettering text{transform:rotate(-1deg)}
+#book .chapter .work{transform:translate3d(0,calc(var(--travel,0)*16px),0) rotate(var(--tilt,0deg)) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+#book .chapter .lettering{will-change:transform}
+#home .landscape{transition:opacity 1.05s cubic-bezier(.2,.65,.22,1),filter 1.05s cubic-bezier(.2,.65,.22,1)}
+html.intro-preflight #home,body.intro-running #home{background-color:#172c3b}
+body.intro-running.exposing #home{background-color:var(--sky)}
+body.intro-running #home .lettering text{animation:print-register .55s cubic-bezier(.19,.8,.24,1) both}
+body.intro-running #home .lettering text:nth-of-type(2){animation-delay:65ms}
+body.intro-running #home .lettering text:nth-of-type(3){animation-delay:130ms}
+@keyframes print-register{0%{opacity:0;translate:0 6px}48%{opacity:.96}100%{opacity:1;translate:0 0}}
+#menu{background-image:url('paper-grain.svg');background-blend-mode:soft-light;background-size:256px 256px}
+#menu .menu-symbol{transition:transform .4s cubic-bezier(.22,.82,.24,1.1)}
+#menu .menu-list a:active .menu-symbol{transform:scale(.88) rotate(-4deg)}
+@media(prefers-reduced-motion:reduce){body.intro-running #home .lettering text{animation:none!important}}

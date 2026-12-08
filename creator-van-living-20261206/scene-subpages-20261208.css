@@ -1,0 +1,52 @@
+
+/* Shared paper and ink vocabulary; applied only to the isolated review subpages. */
+:root{--blue:#557690;--cream:#efdebf;--red:#e15431;--ink:#223848;color-scheme:light}
+html,body{background:var(--blue);color:var(--cream);color-scheme:light}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:8;background:url('paper-grain.svg') repeat;background-size:190px 190px;opacity:.24;mix-blend-mode:soft-light}
+body{font-family:Arial,"PingFang SC",sans-serif}
+.sitehead{width:min(100%,1024px);padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));height:calc(58px + env(safe-area-inset-top));background:linear-gradient(#557690 0%,#557690ec 58%,#55769000 100%)}
+.sitehead .standalone-home{width:auto;min-height:44px;display:flex;align-items:center;gap:9px}
+.sitehead .standalone-home img{width:clamp(106px,32vw,174px);filter:sepia(1) saturate(.58)}
+.standalone-label{font:700 12px/1 Arial,sans-serif;letter-spacing:-.02em;color:var(--cream)}
+.standalone-home:active{transform:scale(.96);transition:transform .25s}
+.sitehead .standalone-home:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.scene-about-detail #aboutPage{padding:0 0 max(60px,env(safe-area-inset-bottom));max-width:680px;color:var(--cream)}
+.about-frontispiece{height:86svh;min-height:470px;position:relative;overflow:hidden;isolation:isolate;margin:auto;width:min(100%,49svh)}
+.about-frontispiece img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#aboutPage .about-frontispiece .about-title{position:absolute;left:5.5%;right:5%;top:62.5%;margin:0;color:var(--cream);font:900 clamp(65px,19vw,144px)/.83 Arial,sans-serif;letter-spacing:-.085em;transform:rotate(-1deg);pointer-events:none}
+.about-name{position:absolute;left:6.3%;top:81%;font:600 15px/1.3 Arial,sans-serif;color:var(--cream)}
+#aboutPage .about-copy,#aboutPage .about-contact{width:calc(100% - 52px);max-width:540px;margin:0 auto;border:0}
+#aboutPage .about-copy{padding:22px 0 0}
+#aboutPage .about-copy p{color:var(--cream);font:400 15px/1.95 Arial,"PingFang SC",sans-serif;letter-spacing:0;margin:0 0 25px}
+#aboutPage .about-copy p:first-child:first-letter{font-size:2.05em;font-weight:900;color:var(--cream);line-height:.95}
+#aboutPage .about-contact{border-top:1px solid #efdebf66;margin-top:34px;padding-top:20px}
+#aboutPage .about-contact h2{font:900 38px/.95 Arial,sans-serif;letter-spacing:-.065em;color:var(--cream);margin:0 0 18px;transform:rotate(-1deg);transform-origin:left}
+#aboutPage .about-contact a{color:var(--cream);line-height:1.55;min-height:44px}
+.scene-cv-detail #story{max-width:1024px}
+.scene-cv-detail #story section{min-height:100svh!important;overflow:hidden;isolation:isolate}
+.scene-cv-detail #story .panel{isolation:isolate}
+.scene-cv-detail #story .art{background:transparent;mix-blend-mode:screen;filter:sepia(.32);object-fit:contain}
+.scene-cv-detail #story .layer{mix-blend-mode:screen;filter:sepia(.32)}
+.scene-cv-detail .scene-copy,.scene-cv-detail .scene-copy h2,.scene-cv-detail .scene-copy p,.scene-cv-detail .scene-play{color:var(--cream)}
+.scene-cv-detail .handline{filter:sepia(.52) saturate(.75)}
+.scene-cv-detail #story .active .lettering{will-change:opacity,transform}
+.scene-cv-detail .career-title{position:absolute;z-index:2;top:15%;left:6.5%;margin:0;color:var(--cream);font:900 clamp(110px,30vw,260px)/.82 Arial,sans-serif;letter-spacing:-.085em;transform:rotate(-3deg);pointer-events:none}
+#chapter{color:var(--cream)}
+.scene-cv-detail .toolbar button{background:#223848bf;border-color:#efdebf65;color:var(--cream)}
+@media(max-width:719px) and (orientation:portrait){
+ .scene-cv-detail #story section:not(#signature) .panel{height:67svh;aspect-ratio:auto!important;max-width:100%;width:100%}
+ .scene-cv-detail #story section:not(#signature) .art{left:5%!important;top:7%!important;width:90%!important;height:57%!important;transform:rotate(-3deg)}
+ .scene-cv-detail #story section:nth-child(even):not(#signature) .art{left:10%!important;width:86%!important;transform:rotate(3deg)}
+ .scene-cv-detail #story section:not(#signature) .layer{top:5%;height:61%;object-fit:contain;opacity:.22}
+ .scene-cv-detail #story section:not(#signature) .scene-copy{left:9%!important;top:68%;width:78%!important;transform:none;z-index:3}
+ .scene-cv-detail #story section:nth-child(even):not(#signature) .scene-copy{left:15%!important}
+ .scene-cv-detail .scene-copy h2{font-size:clamp(21px,5.8vw,29px);margin-bottom:7px}
+ .scene-cv-detail .scene-copy p{font-size:clamp(14px,3.9vw,19px);line-height:1.4}
+ .scene-cv-detail .scene-index{font-size:14px}
+ .scene-cv-detail .scene-copy .handline{max-width:100%}
+ .scene-cv-detail #hotel .panel{transform:translateY(12%)}
+ .scene-cv-detail #hotel .career-title{top:10.5%;font-size:clamp(94px,30vw,138px)}
+ .scene-cv-detail #hotel .scene-copy{top:63%}
+ .scene-cv-detail #signature .panel{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.standalone-home{transition:none!important}}
