@@ -518,3 +518,20 @@ html.intro-preflight #home::after,body.intro-running #home::after{animation-play
  #book .about .lettering{left:0;top:0;width:86%;height:100%}
  #book .about .lettering text{transform:translate(0,380px) rotate(-7deg) scale(1.05,1.13)}
 }
+
+/* 04E. Compress chapter intervals, not the artwork.
+   Retain the previous scene coordinate systems so SVG titles, media widths,
+   aspect ratios and optical registration do not shrink with chapter height. */
+#book .chapter.cv{--scene-h:91svh;--trim-top:8svh;height:75svh}
+#book .chapter.portfolio{--scene-h:95svh;--trim-top:7.5svh;height:80svh}
+#book .chapter.map{--scene-h:100svh;--trim-top:5svh;height:90svh}
+#book .chapter.sketch{--scene-h:91svh;--trim-top:8svh;height:75svh}
+#book .chapter.about{--scene-h:100svh;--trim-top:5svh;height:90svh}
+#book .chapter:not(.about) .scene,#book .chapter.about .scene{height:var(--scene-h);top:calc(-1 * var(--trim-top))}
+/* Landscape's long map and edge-to-edge portrait need slightly more room. */
+@media(min-width:720px) and (orientation:landscape){
+ #book .chapter.about{height:100svh;--trim-top:0svh}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #book .chapter.map{height:96svh;--trim-top:2svh}
+}
