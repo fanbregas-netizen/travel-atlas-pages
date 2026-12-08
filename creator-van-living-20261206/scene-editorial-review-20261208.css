@@ -374,3 +374,48 @@ body.revealed:not(.intro-running) #home .landscape,body.revealed:not(.intro-runn
 #book .portfolio.chapter{background:linear-gradient(to bottom,var(--blue) 0%,var(--blue) 36%,#dddcd1 56%,#dddcd1 78%,var(--blue) 100%)}
 #book .chapter:not(.cv)::after{background-position:0 var(--paper-offset,0px)}
 @media(prefers-reduced-motion:reduce){#menu.spring-back{transition:none!important}}
+
+/* 03E: living paper. Slow, continuous pigment drift, with no flicker. */
+@keyframes paper-breathe{
+  0%,100%{background-position:0 var(--paper-offset,0px);opacity:var(--grain-alpha,.46)}
+  50%{background-position:12px calc(var(--paper-offset,0px) + 9px);opacity:calc(var(--grain-alpha,.46) - .045)}
+}
+#book .chapter::after,#home::after{--grain-alpha:.46;animation:paper-breathe 24s ease-in-out infinite}
+#home::after,#book #cv::after{--grain-alpha:.52}
+#book #cv::after{--paper-offset:calc(-100svh)}
+/* Keep the opening and the final surface exactly registered. */
+html.intro-preflight #home::after,body.intro-running #home::after{animation-play-state:paused}
+@keyframes index-grain{
+  0%,100%{background-position:0 0}
+  50%{background-position:9px -7px}
+}
+#menu{background-size:240px 240px;animation:index-grain 21s ease-in-out infinite}
+#menu::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(174deg,#e8d8b633 0%,#e8d8b60c 1.1%,transparent 3.2%,transparent 98%,#233e5117 100%);
+}
+/* A narrow ink edge beneath the same curved clipping path, not a floating shadow.
+   The shade layer itself stays unchanged. */
+#menu-edge{
+  position:fixed;inset:auto 0 0;width:min(100%,760px);margin:0 auto;z-index:29;
+  pointer-events:none;background:#213b51;opacity:.22;clip-path:url(#list-rounded-slope);
+  height:var(--edge-h,0px);transform:translate3d(0,calc(var(--edge-y,105%) - 2px),0) scaleY(var(--edge-stretch,1));
+  transform-origin:50% 100%;transition:transform 500ms var(--sheet-settle,cubic-bezier(.22,.78,.22,1));
+}
+body.sheet-dragging #menu-edge{transition:none}
+#menu-edge.spring-back{transition:transform 500ms cubic-bezier(.19,1.18,.32,1)}
+/* About: a more deliberate asymmetric frontispiece. Keep the real portrait
+   asset, the title's heavy weight and the established editorial rail. */
+#book .about .portrait{left:-2%;top:5%;width:96%;height:76%;z-index:3}
+#book .about .portrait img{object-position:left center}
+#book .about .lettering{z-index:4}
+#book .about .about-credit{top:80.5%;left:6.15%;max-width:87%;font-size:clamp(15px,4vw,20px)}
+#book .about .about-credit span{font-weight:700;letter-spacing:-.035em}
+#book .about .about-credit p{font-size:12px;margin-top:7px;line-height:1.5}
+@media(min-width:720px) and (orientation:landscape){
+ #book .about .scene{width:min(100%,130svh)}
+ #book .about .portrait{left:0;top:4%;width:60%;height:92%}
+ #book .about .lettering{left:41%;width:57%;top:-10%}
+ #book .about .about-credit{left:49%;top:73%;max-width:45%}
+}
+@media(prefers-reduced-motion:reduce){#book .chapter::after,#home::after,#menu{animation:none!important}#menu-edge{transition:none!important}}

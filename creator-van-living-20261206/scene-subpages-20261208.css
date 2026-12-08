@@ -73,3 +73,30 @@ body{font-family:Arial,"PingFang SC",sans-serif}
  .scene-cv-detail .scene-copy p .handline{margin-bottom:2px}
 }
 @media(prefers-reduced-motion:reduce){.scene-cv-detail .scene-play{transition:none}}
+
+/* 03E: same moving stock in standalone CV/About, without changing CV artwork. */
+body::before{background-image:url('home-paper-pigment.svg');background-size:280px 280px;opacity:.34;animation:detail-paper 24s ease-in-out infinite}
+@keyframes detail-paper{0%,100%{background-position:0 0;opacity:.34}50%{background-position:12px 9px;opacity:.3}}
+/* About: editorial opening spread on wide screens, stacked on narrow ones.
+   Preserve all three original paragraphs and both contact destinations. */
+.scene-about-detail #aboutPage{width:100%;max-width:1040px;padding:calc(70px + env(safe-area-inset-top)) clamp(24px,6vw,68px) max(54px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#aboutPage .about-frontispiece{width:100%;height:auto;min-height:0;aspect-ratio:4/4.5;overflow:visible}
+#aboutPage .about-frontispiece img{inset:-4% auto auto -5%;width:108%;height:103%;object-fit:contain;object-position:left center}
+#aboutPage .about-frontispiece .about-title{top:72%;left:0;right:auto;font-size:clamp(65px,20vw,140px);transform:rotate(-1deg)}
+#aboutPage .about-name{position:absolute;top:94%;left:0;font-size:17px;letter-spacing:-.02em}
+#aboutPage .about-copy,#aboutPage .about-contact{width:100%;max-width:520px;margin:0;padding:0}
+#aboutPage .about-copy{padding-top:37px}
+#aboutPage .about-copy p{font-size:15px;line-height:1.85;margin:0 0 18px}
+#aboutPage .about-copy p:first-child:first-letter{font-size:inherit;font-weight:inherit;line-height:inherit}
+#aboutPage .about-contact{border-top:1px solid #efdebf4d;margin-top:18px;padding-top:18px}
+#aboutPage .about-contact h2{font:700 21px/1 Arial,sans-serif;letter-spacing:-.035em;transform:none;margin:0 0 8px}
+#aboutPage .about-contact a{font-size:14px;min-height:38px}
+@media(min-width:720px){
+ .scene-about-detail #aboutPage{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:clamp(28px,5vw,64px);align-items:start}
+ #aboutPage .about-frontispiece{grid-row:1 / span 2;aspect-ratio:4/5}
+ #aboutPage .about-frontispiece .about-title{top:75%;font-size:clamp(75px,11vw,150px)}
+ #aboutPage .about-name{top:95%}
+ #aboutPage .about-copy{padding-top:clamp(20px,7vh,65px)}
+ #aboutPage .about-contact{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
