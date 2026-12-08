@@ -1,0 +1,45 @@
+
+:root{--paper:#557690;--ink:#efdebf;--accent:#e15431;--cream:#efdebf;--blue:#557690;--ease:cubic-bezier(.22,.78,.22,1);font-family:Arial,"PingFang SC",sans-serif;color:var(--cream);background:var(--blue)}
+html,body{margin:0;background:var(--blue);scroll-snap-type:none;overflow-x:clip}html.montage-locked{overflow:hidden;overscroll-behavior:none}
+#book{width:100%;overflow:clip}.hero,.chapter,.chapter:not(.about),.cv.chapter,.portfolio.chapter,.about.chapter{height:100svh;min-height:0;position:relative;overflow:hidden;background:var(--blue);scroll-margin-top:0;scroll-snap-align:none}
+.hero,.chapter{background:radial-gradient(ellipse at 20% 15%,#ffffff09,transparent 70%),radial-gradient(ellipse at 80% 75%,#112c401b,transparent 80%),var(--blue)}
+#home{background-color:#6b879e}.portfolio.chapter{background:linear-gradient(to bottom,var(--blue) 0 36%,#dddcd1 56% 100%)}
+.hero:after,.chapter:after{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;background:url('paper-grain.svg') repeat;opacity:.13;mix-blend-mode:soft-light}
+#book .scene,#book .chapter:not(.about) .scene,#book .about .scene{display:block;width:min(100%,50svh);height:100%;margin:0 auto;padding:0;position:relative;isolation:isolate;overflow:visible;background:transparent}
+#home .scene{width:min(100%,65svh)}#home .lettering{width:min(100%,50svh);left:50%;transform:translateX(-50%)}
+.lettering{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;font-family:Inter,"Arial Black",system-ui,Arial,sans-serif;font-weight:900;letter-spacing:-.07em;fill:var(--cream)}
+.lettering text{fill:var(--cream);stroke:var(--cream);stroke-width:1.7px;paint-order:stroke fill;stroke-linejoin:round}
+.lettering .accent,.portfolio .lettering text:last-child{fill:var(--accent);stroke:var(--accent)}
+#book h1.visually-hidden,#book h2.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+#home .landscape{position:absolute;bottom:0;left:50%;width:100%;transform:translateX(-50%);aspect-ratio:506/334;z-index:3;opacity:1;transition:opacity 1.05s cubic-bezier(.35,.12,.2,1);isolation:isolate}
+#home .landscape img{width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 19%);mask-image:linear-gradient(to bottom,transparent 0,#000 19%);pointer-events:none}
+.sign{position:absolute;z-index:2;display:block;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.cv-sign{left:11.2%;top:44%;width:14.4%;height:14%}.map-sign{left:11.2%;top:57%;width:17%;height:10.2%}.portfolio-sign{left:11.1%;top:67%;width:17%;height:9.7%}.sign:active{background:#efdebf25}
+#home .cover-down{position:absolute;left:calc(50% - 22px);bottom:max(12px,env(safe-area-inset-bottom));z-index:8;width:44px;height:44px;display:grid;place-items:center;color:var(--cream);filter:drop-shadow(0 1px 2px #20211e80)}
+.cover-down svg{width:20px;height:20px}
+#book .chapter .work{position:absolute;margin:0;right:auto;bottom:auto;max-height:none;display:block;transform:rotate(var(--tilt,0deg)) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:scale .35s var(--ease);z-index:3;touch-action:pan-y}
+#book .cv .work{left:2%;top:41.5%;width:96%;aspect-ratio:365/221;height:auto;--tilt:0deg;mix-blend-mode:screen}
+.cv .unit img,.cv .unit video{object-fit:contain}
+#book .portfolio .work{left:0;top:42%;width:100%;height:37%;aspect-ratio:auto;--tilt:0deg;mix-blend-mode:normal}
+.portfolio .surface{-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent)}
+.portfolio .unit img,.portfolio .unit video{object-fit:contain}
+#book .map .work{left:46%;top:37%;width:47%;height:auto;aspect-ratio:362/789;--tilt:8deg;z-index:5}
+.map .surface{border-radius:12% / 5.5%}
+#book .sketch .work{left:3%;top:35%;width:94%;height:auto;aspect-ratio:682/512;--tilt:-3deg;mix-blend-mode:normal}
+.sketch .surface{mix-blend-mode:normal;-webkit-mask:url('media/scene-review-sketch-mask.png') center/100% 100% no-repeat;mask:url('media/scene-review-sketch-mask.png') center/100% 100% no-repeat}
+#book .about .portrait{inset:0;width:100%;height:100%;z-index:3;--tilt:0deg}
+.about .portrait img{width:100%;height:100%;object-fit:contain;aspect-ratio:auto;max-height:none}
+.about-credit{position:absolute;z-index:5;left:6.15%;top:86.2%;font-size:clamp(12px,3.6vw,16px);line-height:1.45;pointer-events:none}.about-credit p{font-size:.8em;margin:2px 0 0}
+.mast{position:fixed;inset:0;z-index:10;background:none;padding:0;height:auto;pointer-events:none}.mast .brand{display:none}
+#menu-toggle{right:max(14px,env(safe-area-inset-right));bottom:calc(13px + env(safe-area-inset-bottom));width:52px;height:52px;background:none;box-shadow:none;color:var(--cream);transition:color .2s,scale .2s var(--ease);pointer-events:auto}
+html[data-active-chapter="portfolio"] #menu-toggle{color:#263139}
+#menu-toggle .index-mark{width:28px;height:28px}
+#menu{background:#557690;color:var(--cream);max-height:calc(100dvh - 12px);overflow-y:auto;overscroll-behavior:contain}
+#menu .menu-list a[aria-current=true]{color:#f2b097}.menu-end{color:#e5d5bb}.sheet-handle i{background:#dfd0b599}
+#menu-shade{background:#122632}#menu-close{min-width:44px;min-height:44px}
+#intro,#intro.out{position:fixed;inset:0;z-index:50;background:transparent;transform:none;transition:none;pointer-events:none;touch-action:auto}
+#intro[hidden]{display:none!important}#skip{pointer-events:auto;color:var(--cream);font-size:12px;min-height:44px;min-width:44px;top:calc(14px + env(safe-area-inset-top));right:5%}
+body.intro-running #home .landscape{opacity:0}body.intro-running.exposing #home .landscape{opacity:1}body.intro-running .mast,body.intro-running .cover-down{opacity:0;pointer-events:none}
+body.intro-running #home .lettering{opacity:1}
+@media(max-height:600px) and (orientation:landscape){#book .scene,#book .chapter:not(.about) .scene,#book .about .scene{width:min(100%,100svh)}#home .scene{width:min(100%,100svh)}#home .lettering{width:50svh;left:29%}#home .landscape{width:70%;left:65%}.about-credit{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#home .landscape,#menu-toggle{transition:none!important}.work{--rx:0deg!important;--ry:0deg!important}}

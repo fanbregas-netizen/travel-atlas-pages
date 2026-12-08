@@ -1,0 +1,31 @@
+name: Creator Van scene editorial review QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'creator-van-living-20261206/*scene-review*'
+      - 'creator-van-living-20261206/scene-editorial-review-20261208.*'
+      - '.github/workflows/creator-van-scene-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install pillow numpy opencv-python-headless
+          python creator-van-living-20261206/build-scene-review.py creator-van-living-20261206
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - run: |
+          node --check creator-van-living-20261206/scene-editorial-review-20261208.js
+          python3 -m http.server 8765 >/tmp/scene-review-server.log 2>&1 &
+          node creator-van-living-20261206/qa-scene-review.cjs
