@@ -325,3 +325,34 @@ body.sheet-dragging #book{transition:none!important}
 #book #cv .unit{background:transparent;mix-blend-mode:screen}
 #book #cv .unit img,#book #cv .unit video{background:transparent;mix-blend-mode:screen}
 #book #cv .surface:after{display:none}
+
+/* 03B: refine the paper cut silhouette rather than adding more decoration. */
+#menu{clip-path:polygon(0 10px,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);padding-top:5px}
+#menu .menu-list{gap:10px 10px}
+#menu .menu-list a{
+  --card-cut:polygon(0 6px,calc(100% - 12px) 0,100% 12px,100% 100%,0 calc(100% - 5px));
+  padding:10px 4px;min-height:94px;gap:9px;
+}
+#menu .menu-list a:nth-child(even){--card-cut:polygon(10px 0,100% 4px,100% calc(100% - 11px),calc(100% - 10px) 100%,0 100%,0 10px)}
+#menu .menu-list a::before{background:#efdebf26}
+#menu .menu-list a::after{background:linear-gradient(145deg,#56768d,#4d6d85);inset:1px}
+#menu .menu-list a[aria-current=true]::before{background:#f2b09780}
+#menu .menu-list a[aria-current=true]::after{background:linear-gradient(145deg,#496a82,#44647c)}
+#menu .menu-list a .menu-symbol{width:40px;height:40px}
+#menu .menu-list a span{font-size:11px;line-height:1.2;letter-spacing:0}
+@media(max-height:650px){#menu .menu-list{gap:7px}#menu .menu-list a{min-height:76px;padding:5px 3px;gap:5px}#menu .menu-list a .menu-symbol{width:35px;height:35px}}
+/* Preserve the B3 opening. Only after it completes, hand the scene over to CV
+   with scroll-linked, reversible motion. No timers and no artificial snap. */
+body.revealed:not(.intro-running) #home .landscape{opacity:var(--street-exit,1);transition:none!important}
+body.revealed:not(.intro-running) #book #cv .lettering{opacity:var(--cv-arrive,1);translate:0 var(--cv-lift,0px)}
+body.revealed:not(.intro-running) #book #cv .work{opacity:var(--cv-arrive,1);translate:0 var(--cv-work-lift,0px)}
+#book #cv::after{background-position:0 calc(-100svh)}
+/* Blend at the chapter backdrop, not inside the transparent isolated scene.
+   This is particularly important for black-backed H.264 on WebKit. */
+#book #cv{isolation:isolate}
+#book #cv .scene{isolation:auto}
+#book #cv .work{mix-blend-mode:screen}
+#book #cv .surface,#book #cv .unit,#book #cv .unit img,#book #cv .unit video{mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){
+body.revealed:not(.intro-running) #home .landscape,body.revealed:not(.intro-running) #book #cv .lettering,body.revealed:not(.intro-running) #book #cv .work{opacity:1;translate:none}
+}
