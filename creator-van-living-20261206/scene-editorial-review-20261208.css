@@ -192,38 +192,48 @@ body.intro-running.exposing #skip{animation:cover-skip 420ms 1810ms ease both}
 @keyframes cover-skip{to{opacity:0}}
 @media(prefers-reduced-motion:reduce){#home .opening-curtain{display:none!important}body.intro-running #home .lettering text,body.intro-running.exposing #home .landscape,body.intro-running.exposing #menu-toggle,body.intro-running.exposing #home .cover-down,body.intro-running.exposing #replay-opening,body.intro-running.exposing #skip{animation:none!important}}
 
-/* Stage 01A / B2: one shared rising plane with a restrained title counter-motion.
-   The exact same easing/distance keeps artwork registered to its background. */
-html[data-opening="rise"] body.intro-running #home{background-color:#172c3b}
+/* Stage 01A / B3: keep the final sky mounted throughout the entire opening.
+   Dark ink is an independent layer; the arriving plane has the exact final sky
+   paint. Removing both intro layers cannot expose an intermediate color. */
+html[data-opening="rise"] #home{
+  background-color:var(--sky);transition:none!important;
+  --rise-duration:2400ms;--rise-ease:cubic-bezier(.42,.08,.19,1);
+}
+html[data-opening="rise"].intro-preflight #home .scene::before,
+html[data-opening="rise"] body.intro-running #home .scene::before{
+  content:"";position:absolute;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);z-index:1;pointer-events:none;background:#172c3b;
+}
+html[data-opening="rise"].intro-preflight #home .opening-curtain,
 html[data-opening="rise"] body.intro-running #home .opening-curtain{
   z-index:2;background:radial-gradient(ellipse at 40% 15%,#ffffff0b,transparent 68%),var(--sky);
   -webkit-mask:none;mask:none;opacity:1;translate:0 100svh;
 }
+html[data-opening="rise"] #home .landscape{transition:none!important}
+html[data-opening="rise"] body.intro-running #home .lettering text{animation-duration:1150ms}
+html[data-opening="rise"] body.intro-running #home .lettering text:nth-of-type(2){animation-delay:190ms}
+html[data-opening="rise"] body.intro-running #home .lettering text:nth-of-type(3){animation-delay:390ms}
 html[data-opening="rise"] body.intro-running.exposing #home .opening-curtain,
 html[data-opening="rise"] body.intro-running.exposing #home .landscape{
-  animation:cover-rise-plane 2400ms cubic-bezier(.42,.03,.16,1) both;
+  animation:cover-rise-plane var(--rise-duration) var(--rise-ease) both;
 }
 @keyframes cover-rise-plane{from{translate:0 100svh}to{translate:0 0}}
 html[data-opening="rise"] body.intro-running.exposing #home .landscape{
-  opacity:1;filter:none;transition:none!important;transform-origin:50% 100%;
-  animation-name:cover-rise-scene;
+  opacity:1;filter:none;animation-name:cover-rise-scene;
 }
 @keyframes cover-rise-scene{from{translate:0 100svh}to{translate:0 0}}
-/* Type is stationary at the start and end, and briefly carried by the rising page.
-   Two zero-slope curves give the change of direction a smooth velocity. */
 html[data-opening="rise"] body.intro-running.exposing #home .lettering{
-  animation:cover-rise-type 2400ms linear both;
+  animation:cover-rise-type var(--rise-duration) linear both;
 }
 @keyframes cover-rise-type{
   0%{translate:0 0;animation-timing-function:cubic-bezier(.4,0,.35,1)}
-  43%{translate:0 clamp(-22px,-2.8svh,-10px);animation-timing-function:cubic-bezier(.38,0,.22,1)}
-  100%{translate:0 0}
+  40%{translate:0 clamp(-20px,-2.5svh,-9px);animation-timing-function:cubic-bezier(.38,0,.22,1)}
+  90%,100%{translate:0 0}
 }
-/* Controls emerge only after the plane has nearly landed. */
+/* No filter, opacity or background-color transition at the final handoff. */
 html[data-opening="rise"] body.intro-running.exposing #menu-toggle,
 html[data-opening="rise"] body.intro-running.exposing #home .cover-down,
-html[data-opening="rise"] body.intro-running.exposing #replay-opening{animation-delay:1700ms}
-html[data-opening="rise"] body.intro-running.exposing #skip{animation-delay:1720ms}
+html[data-opening="rise"] body.intro-running.exposing #replay-opening{animation-delay:1660ms}
+html[data-opening="rise"] body.intro-running.exposing #skip{animation-delay:1690ms}
 @media(prefers-reduced-motion:reduce){
 html[data-opening="rise"] body.intro-running.exposing #home .opening-curtain,
 html[data-opening="rise"] body.intro-running.exposing #home .landscape,
