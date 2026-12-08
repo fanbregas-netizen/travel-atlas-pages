@@ -151,3 +151,8 @@ body.intro-running .cover-down,body.intro-running #replay-opening,body.intro-run
 #home .landscape{transform:translate3d(-50%,calc(var(--travel,0)*8px),0)}
 @media(prefers-reduced-motion:reduce){#book .chapter .lettering,#book .chapter .work,#home .landscape{--travel:0!important}}
 @view-transition{navigation:auto}::view-transition-old(root){animation:scene-root-out .28s ease both}::view-transition-new(root){animation:scene-root-in .45s ease both}::view-transition-group(scene-work){animation-duration:.58s;animation-timing-function:cubic-bezier(.22,.78,.22,1)}::view-transition-old(scene-work),::view-transition-new(scene-work){mix-blend-mode:normal}@keyframes scene-root-out{to{opacity:0}}@keyframes scene-root-in{from{opacity:0}}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}}
+/* V6: make the whole drawer grip a stable target, including WebKit. */
+#sheet-handle{min-height:44px;touch-action:none;user-select:none;-webkit-user-select:none}
+#sheet-handle i{pointer-events:none}
+#menu.dragging{overflow:hidden;touch-action:none}
+#menu-toggle svg{pointer-events:none}
