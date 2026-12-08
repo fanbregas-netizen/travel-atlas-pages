@@ -142,3 +142,12 @@ html.intro-preflight #home,html.intro-preflight #home .landscape,body.intro-runn
 body.intro-running:not(.exposing) #home .lettering{transition:none}
 body.intro-running .cover-down,body.intro-running #replay-opening,body.intro-running .mast{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#book{transform:none!important;transition:none!important}}
+
+/* V5: continuous editorial drift, preserve all artwork geometry. */
+#book .chapter .lettering{transform:translate3d(calc(var(--travel,0)*var(--title-drift,0px)),calc(var(--travel,0)*-32px),0)}
+#book .cv{--title-drift:8px;--work-drift:-5px}#book .portfolio{--title-drift:-7px;--work-drift:5px}#book .map{--title-drift:6px;--work-drift:-3px}#book .sketch{--title-drift:-7px;--work-drift:4px}
+#book .chapter .work{transform:translate3d(calc(var(--travel,0)*var(--work-drift,0px)),calc(var(--travel,0)*18px),0) rotate(var(--tilt,0deg)) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+#book .about .lettering{transform:translate3d(0,calc(var(--travel,0)*-12px),0)}
+#home .landscape{transform:translate3d(-50%,calc(var(--travel,0)*8px),0)}
+@media(prefers-reduced-motion:reduce){#book .chapter .lettering,#book .chapter .work,#home .landscape{--travel:0!important}}
+@view-transition{navigation:auto}::view-transition-old(root){animation:scene-root-out .28s ease both}::view-transition-new(root){animation:scene-root-in .45s ease both}::view-transition-group(scene-work){animation-duration:.58s;animation-timing-function:cubic-bezier(.22,.78,.22,1)}::view-transition-old(scene-work),::view-transition-new(scene-work){mix-blend-mode:normal}@keyframes scene-root-out{to{opacity:0}}@keyframes scene-root-in{from{opacity:0}}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}}
