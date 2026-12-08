@@ -419,3 +419,38 @@ body.sheet-dragging #menu-edge{transition:none}
  #book .about .about-credit{left:49%;top:73%;max-width:45%}
 }
 @media(prefers-reduced-motion:reduce){#book .chapter::after,#home::after,#menu{animation:none!important}#menu-edge{transition:none!important}}
+
+/* 04A: finer, frame-by-frame print movement, over a stable base pigment field.
+   The stepped offset is small enough that the paper never flashes. */
+@keyframes paper-register{
+  0%,100%{background-position:0 var(--paper-offset,0px)}
+  12%{background-position:3px calc(var(--paper-offset,0px) - 2px)}
+  24%{background-position:-2px calc(var(--paper-offset,0px) + 3px)}
+  38%{background-position:4px calc(var(--paper-offset,0px) + 1px)}
+  52%{background-position:-3px calc(var(--paper-offset,0px) - 3px)}
+  68%{background-position:2px calc(var(--paper-offset,0px) + 4px)}
+  84%{background-position:-4px calc(var(--paper-offset,0px) + 1px)}
+}
+#book .chapter::after,#home::after{
+  background-image:url('home-paper-pigment.svg'),url('paper-grain.svg');
+  background-size:280px 280px,170px 170px;
+  opacity:var(--grain-alpha,.46);animation:paper-register 2.4s steps(1,end) infinite;
+}
+#menu{background-image:url('home-paper-pigment.svg'),url('paper-grain.svg');background-size:240px 240px,160px 160px;animation:paper-register 2.8s steps(1,end) infinite}
+html.intro-preflight #home::after,body.intro-running #home::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#book .chapter::after,#home::after,#menu{animation:none!important}}
+/* ABOUT: one large typographic anchor, an offset portrait and a separate
+   small aligned colophon. Make the portrait the subject, not a centered card. */
+#book .about .portrait{left:15%;top:21%;width:92%;height:63%;--tilt:-3deg}
+#book .about .portrait img{object-position:center}
+#book .about .lettering{left:0;top:0;width:100%;height:100%}
+#book .about .about-credit{top:auto;bottom:12%;left:6.15%;width:72%;font-size:clamp(17px,4.6vw,22px)}
+#book .about .about-credit p{max-width:15em;font-size:12px;line-height:1.55;margin-top:7px}
+#book .about .about-credit:before{content:"";display:block;width:36px;height:1px;background:currentColor;opacity:.7;margin-bottom:12px}
+@media(min-width:720px) and (orientation:landscape){
+ #book .about .scene{width:min(100%,130svh)}
+ #book .about .portrait{left:39%;top:10%;width:65%;height:84%}
+ #book .about .lettering{left:0;top:0;width:62%;height:100%}
+ #book .about .about-credit{left:6.15%;bottom:19%;max-width:38%}
+}
+/* The scroll position remains native; only the depth layers are damped in JS. */

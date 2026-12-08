@@ -100,3 +100,24 @@ body::before{background-image:url('home-paper-pigment.svg');background-size:280p
  #aboutPage .about-contact{grid-column:2}
 }
 @media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
+
+/* 04A: About as a single editorial spread; title, portrait and copy use
+   distinct but aligned columns. All original text and contact details remain. */
+.scene-about-detail #aboutPage{max-width:1024px;padding:calc(74px + env(safe-area-inset-top)) clamp(24px,7vw,76px) max(60px,env(safe-area-inset-bottom))}
+#aboutPage .about-frontispiece{aspect-ratio:4/5;min-height:0;position:relative;margin:0}
+#aboutPage .about-frontispiece img{inset:15% auto auto 12%;width:94%;height:82%;object-position:center}
+#aboutPage .about-frontispiece .about-title{top:3%;left:-2%;right:auto;font-size:clamp(76px,22vw,155px);line-height:.82;letter-spacing:-.09em;transform:rotate(-2deg);z-index:2}
+#aboutPage .about-name{top:auto;bottom:0;left:0;font-size:18px;font-weight:700;letter-spacing:-.04em}
+#aboutPage .about-copy{padding:29px 0 0;border-top:1px solid #efdebf66;margin-top:27px;max-width:32em}
+#aboutPage .about-copy p{font:400 15px/1.85 Arial,"PingFang SC",sans-serif;margin:0 0 18px;text-wrap:pretty}
+#aboutPage .about-contact{margin-top:26px;padding-top:14px}
+#aboutPage .about-contact h2{font-size:16px;letter-spacing:-.025em;margin-bottom:7px}
+@media(min-width:720px){
+ .scene-about-detail #aboutPage{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:clamp(32px,6vw,80px)}
+ #aboutPage .about-frontispiece{aspect-ratio:4/5.5;grid-row:1 / span 2}
+ #aboutPage .about-frontispiece .about-title{font-size:clamp(76px,12vw,146px)}
+ #aboutPage .about-copy{margin-top:clamp(36px,12vh,110px)}
+}
+@keyframes detail-register{0%,100%{background-position:0 0}25%{background-position:3px -2px}50%{background-position:-3px 2px}75%{background-position:2px 3px}}
+body::before{background-image:url('home-paper-pigment.svg'),url('paper-grain.svg');background-size:280px 280px,170px 170px;animation:detail-register 2.4s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
