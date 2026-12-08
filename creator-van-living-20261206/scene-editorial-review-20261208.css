@@ -296,3 +296,32 @@ body.sheet-dragging #book{transition:none!important}
 }
 #book .chapter .work .surface:after{transition:opacity 420ms ease-out}
 @media(prefers-reduced-motion:reduce){#menu,#menu-shade,#book,#book .chapter .work{transition:none!important}}
+
+/* 03A: precisely cut editorial index cards; keep the established drawer mechanics. */
+#menu{border-radius:0;clip-path:polygon(0 15px,calc(100% - 24px) 0,100% 21px,100% 100%,0 100%);background-image:url('home-paper-pigment.svg');background-size:280px 280px}
+#menu .menu-list{gap:9px 9px}
+#menu .menu-list a{position:relative;isolation:isolate;padding:8px 4px;gap:8px;min-height:90px;--card-cut:polygon(0 8px,calc(100% - 12px) 0,100% 12px,100% calc(100% - 7px),8px 100%,0 calc(100% - 8px))}
+#menu .menu-list a::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;clip-path:var(--card-cut);background:#efdebf30;transition:background .28s ease,scale .28s ease}
+#menu .menu-list a::after{content:"";position:absolute;inset:1px;z-index:-1;pointer-events:none;clip-path:var(--card-cut);background:#50728b;transition:background .28s ease,scale .28s ease}
+#menu .menu-list a:nth-child(even){--card-cut:polygon(10px 0,100% 5px,100% calc(100% - 12px),calc(100% - 10px) 100%,0 calc(100% - 4px),0 10px)}
+#menu .menu-list a[aria-current=true]::before{background:#f2b097a0}
+#menu .menu-list a[aria-current=true]::after{background:#43647d}
+#menu .menu-list a:active::before,#menu .menu-list a:active::after{scale:.97}
+#menu .menu-list a .menu-symbol{width:43px;height:43px}
+@media(max-height:650px){#menu .menu-list a{min-height:76px;padding:5px 3px;gap:5px}#menu .menu-list a .menu-symbol{width:36px;height:36px}}
+/* Continuous paper field between home and CV: no hard horizontal strip.
+   The original GIF is unchanged; blend only its outer bottom edge. */
+#home{
+  --home-surface:linear-gradient(to bottom,transparent 64%,#557690 100%),radial-gradient(ellipse at 25% 12%,rgba(226,222,197,.14),transparent 64%),radial-gradient(ellipse at 84% 46%,rgba(43,70,93,.16),transparent 70%),radial-gradient(ellipse at 48% 100%,rgba(208,199,165,.13),transparent 54%);
+}
+#home .landscape img{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 19%,#000 78%,rgba(0,0,0,.76) 87%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 19%,#000 78%,rgba(0,0,0,.76) 87%,transparent 100%);
+}
+#book #cv{background-color:#557690;background-image:radial-gradient(ellipse at 50% 68%,#ffffff09,transparent 62%);}
+#home::after,#book #cv::after{opacity:.52}
+#book #cv .work{mix-blend-mode:normal}
+#book #cv .surface{background:transparent;isolation:auto;mix-blend-mode:screen}
+#book #cv .unit{background:transparent;mix-blend-mode:screen}
+#book #cv .unit img,#book #cv .unit video{background:transparent;mix-blend-mode:screen}
+#book #cv .surface:after{display:none}
