@@ -1,0 +1,41 @@
+name: Inspect WHO reference (read only)
+on:
+  push:
+    paths:
+      - '.github/workflows/who-reference-inspect.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Measure reference layout
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{const b=await chromium.launch({args:['--no-sandbox']});
+          for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
+            const p=await b.newPage({viewport});
+            await p.goto('https://chrislund.framer.website/who',{waitUntil:'domcontentloaded',timeout:35000});
+            await p.waitForTimeout(1800);
+            const result=await p.evaluate(async()=>{
+              const h=document.documentElement.scrollHeight;
+              for(let y=0;y<h;y+=innerHeight*.8){scrollTo(0,y);await new Promise(r=>setTimeout(r,130))}
+              scrollTo(0,0);await new Promise(r=>setTimeout(r,1000));
+              const rect=e=>{const r=e.getBoundingClientRect();return [r.x,r.y+scrollY,r.width,r.height].map(Math.round)};
+              const describe=e=>{const s=getComputedStyle(e);return {tag:e.tagName,name:e.getAttribute('data-framer-name'),text:(e.innerText||'').trim().slice(0,120),r:rect(e),font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,lh:s.lineHeight,ls:s.letterSpacing,color:s.color,bg:s.backgroundColor,transform:s.transform,display:s.display,position:s.position}};
+              const visible=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.display!=='none'&&s.visibility!=='hidden'};
+              const named=[...document.querySelectorAll('[data-framer-name]')].filter(visible).map(describe).filter(x=>x.name&&!/vector|path|mask|framer badge/i.test(x.name));
+              const text=[...document.querySelectorAll('h1,h2,h3,p')].filter(visible).map(describe);
+              const images=[...document.images].filter(visible).map(e=>({r:rect(e),parent:describe(e.parentElement),alt:e.alt}));
+              return {viewport:[innerWidth,innerHeight],height:document.documentElement.scrollHeight,background:getComputedStyle(document.body).backgroundColor,named:named.slice(0,130),text:text.slice(0,65),images:images.slice(0,30)};
+            });
+            console.log('WHO_REFERENCE '+JSON.stringify(result));await p.close();
+          }await b.close()})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
