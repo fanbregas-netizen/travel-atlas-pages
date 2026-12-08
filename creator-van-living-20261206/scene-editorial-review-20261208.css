@@ -355,3 +355,22 @@ body.revealed:not(.intro-running) #home .landscape,body.revealed:not(.intro-runn
   #menu .menu-list a{min-height:68px;gap:5px;padding:3px 0}
   #menu .menu-list a .menu-symbol{width:34px;height:34px}
 }
+
+/* 03D: restore the single rounded drawer; only its upper straight edge slopes. */
+#menu{
+  border-radius:20px 20px 0 0;
+  clip-path:url(#list-rounded-slope);
+  padding-top:12px;box-shadow:none;
+  transform-origin:50% 100%;
+}
+#menu,#menu.open{transform:translate3d(0,var(--sheet-y,105%),0) scaleY(var(--sheet-stretch,1))}
+#menu .menu-top{position:absolute;right:7%;top:13px;height:44px;z-index:2;justify-content:flex-end}
+#menu .menu-list{margin:12px auto 23px}
+#menu .menu-list a[aria-current=true]::after{transform:none}
+#menu.spring-back{transition:transform 500ms cubic-bezier(.19,1.18,.32,1)}
+#menu .sheet-handle{margin-top:2px}
+@media(max-height:650px){#menu .menu-list{margin:8px auto 15px}#menu .menu-top{top:9px}}
+/* Make the Portfolio-to-Map seam continuous while retaining the light artwork field. */
+#book .portfolio.chapter{background:linear-gradient(to bottom,var(--blue) 0%,var(--blue) 36%,#dddcd1 56%,#dddcd1 78%,var(--blue) 100%)}
+#book .chapter:not(.cv)::after{background-position:0 var(--paper-offset,0px)}
+@media(prefers-reduced-motion:reduce){#menu.spring-back{transition:none!important}}
