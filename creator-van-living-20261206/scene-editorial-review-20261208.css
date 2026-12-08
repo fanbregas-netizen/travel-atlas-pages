@@ -157,24 +157,37 @@ body.intro-running .cover-down,body.intro-running #replay-opening,body.intro-run
 #menu.dragging{overflow:hidden;touch-action:none}
 #menu-toggle svg{pointer-events:none}
 
-/* Stage 01A refinement: let the typography breathe, then reveal depth on the same cover. */
-#home .opening-curtain{display:none;position:absolute;z-index:4;top:0;left:50%;width:100vw;height:115%;pointer-events:none;transform:translate3d(-50%,0,0);background:#172c3b}
+/* Stage 01A / 03: typographic entrance and a single continuous spatial reveal. */
+#home .opening-curtain{display:none;position:absolute;z-index:4;inset:0 auto auto 50%;width:100vw;height:100%;pointer-events:none;transform:translateX(-50%);background:#172c3b;opacity:1}
 #home .lettering{z-index:5}
 html.intro-preflight #home .opening-curtain,body.intro-running #home .opening-curtain{display:block}
 html.intro-preflight #home .lettering text{opacity:0}
-body.intro-running #home{background-color:var(--sky);transition:none!important}
-body.intro-running #home .lettering text{animation:cover-type-arrive 880ms cubic-bezier(.16,.78,.22,1) both}
-body.intro-running #home .lettering text:nth-of-type(2){animation-delay:180ms}
-body.intro-running #home .lettering text:nth-of-type(3){animation-delay:360ms}
-@keyframes cover-type-arrive{0%{opacity:0;translate:0 28px}22%{opacity:.9}100%{opacity:1;translate:0 0}}
-/* The dark field recedes rather than sweeping a hard edge across the viewport. */
-body.intro-running.exposing #home .opening-curtain{animation:cover-curtain 1900ms cubic-bezier(.36,.02,.2,1) both}
-@keyframes cover-curtain{0%{opacity:1}24%{opacity:.78}76%,100%{opacity:0}}
-body.intro-running.exposing #home .landscape{opacity:1;filter:none;transition:none!important;transform-origin:50% 100%;animation:cover-camera 2160ms cubic-bezier(.18,.72,.24,1) both}
-@keyframes cover-camera{0%{opacity:.18;scale:.945;translate:0 38px}42%{opacity:.94}75%{opacity:1;scale:1.008;translate:0 -2px}100%{opacity:1;scale:1;translate:0 0}}
-/* Bring in the interface during the final settle, not in a separate cut. */
-body.intro-running.exposing .mast,body.intro-running.exposing #home .cover-down,body.intro-running.exposing #replay-opening{visibility:visible;pointer-events:none;animation:cover-controls 620ms 1480ms cubic-bezier(.2,.7,.2,1) both}
-@keyframes cover-controls{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+html.intro-preflight #home,body.intro-running #home{background-color:var(--sky);transition:none!important}
+body.intro-running #home .lettering text{animation:cover-type-arrive 1020ms cubic-bezier(.19,.78,.22,1) both}
+body.intro-running #home .lettering text:nth-of-type(2){animation-delay:155ms}
+body.intro-running #home .lettering text:nth-of-type(3){animation-delay:345ms}
+@keyframes cover-type-arrive{0%{opacity:0;translate:0 40px;scale:.98}28%{opacity:1}100%{opacity:1;translate:0 0;scale:1}}
+/* Soft spatial wipe, not a second screen: the lower scene opens first. */
+body.intro-running.exposing #home .opening-curtain{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 48%,transparent 85%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 48%,transparent 85%);
+  -webkit-mask-size:100% 300%;mask-size:100% 300%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  animation:cover-curtain 2280ms cubic-bezier(.45,.06,.19,1) both;
+}
+@keyframes cover-curtain{
+  0%{-webkit-mask-position:0 0%;mask-position:0 0%;opacity:1}
+  72%{-webkit-mask-position:0 100%;mask-position:0 100%;opacity:.92}
+  100%{-webkit-mask-position:0 100%;mask-position:0 100%;opacity:0}
+}
+body.intro-running.exposing #home .landscape{opacity:1;filter:none;transition:none!important;transform-origin:50% 82%;animation:cover-camera 2480ms cubic-bezier(.18,.66,.24,1) both}
+@keyframes cover-camera{0%{opacity:1;scale:1.12;translate:0 42px}100%{opacity:1;scale:1;translate:0 0}}
+/* Keep the fixed mast untransformed. Reveal individual controls in place. */
+body.intro-running.exposing .mast{visibility:visible;opacity:1;pointer-events:none}
+body.intro-running.exposing #menu-toggle,body.intro-running.exposing #home .cover-down,body.intro-running.exposing #replay-opening{visibility:visible;pointer-events:none;animation:cover-controls 680ms 1710ms cubic-bezier(.2,.7,.2,1) both}
+@keyframes cover-controls{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
 body.intro-running.exposing #replay-opening{animation-name:cover-replay}
-@keyframes cover-replay{from{opacity:0;translate:0 7px}to{opacity:.82;translate:0 0}}
-@media(prefers-reduced-motion:reduce){#home .opening-curtain{display:none!important}body.intro-running #home .lettering text,body.intro-running.exposing #home .landscape,body.intro-running.exposing .mast,body.intro-running.exposing #home .cover-down,body.intro-running.exposing #replay-opening{animation:none!important}}
+@keyframes cover-replay{from{opacity:0;translate:0 9px}to{opacity:.82;translate:0 0}}
+body.intro-running.exposing #skip{animation:cover-skip 420ms 1810ms ease both}
+@keyframes cover-skip{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#home .opening-curtain{display:none!important}body.intro-running #home .lettering text,body.intro-running.exposing #home .landscape,body.intro-running.exposing #menu-toggle,body.intro-running.exposing #home .cover-down,body.intro-running.exposing #replay-opening,body.intro-running.exposing #skip{animation:none!important}}
