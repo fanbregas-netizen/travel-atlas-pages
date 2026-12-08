@@ -541,3 +541,8 @@ html.intro-preflight #home::after,body.intro-running #home::after{animation-play
 #menu.spring-back,#menu-edge.spring-back{transition-timing-function:cubic-bezier(.22,.78,.22,1)}
 #menu .menu-symbol{transition-timing-function:cubic-bezier(.22,.78,.22,1)}
 body.sheet-dragging #menu,body.sheet-dragging #menu-edge,body.sheet-dragging #book,body.sheet-dragging #menu-shade{transition:none!important}
+
+/* 04J: gesture release follows remaining distance, no layout change. */
+#menu,#menu-shade,#menu-edge,#book{transition-duration:var(--sheet-duration,500ms)}
+body.sheet-dragging #menu,body.sheet-dragging #menu-shade,body.sheet-dragging #menu-edge,body.sheet-dragging #book{transition-duration:0ms!important}
+@media(prefers-reduced-motion:reduce){#menu,#menu-shade,#menu-edge,#book{transition-duration:0ms!important}}
