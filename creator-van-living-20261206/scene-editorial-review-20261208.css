@@ -192,30 +192,38 @@ body.intro-running.exposing #skip{animation:cover-skip 420ms 1810ms ease both}
 @keyframes cover-skip{to{opacity:0}}
 @media(prefers-reduced-motion:reduce){#home .opening-curtain{display:none!important}body.intro-running #home .lettering text,body.intro-running.exposing #home .landscape,body.intro-running.exposing #menu-toggle,body.intro-running.exposing #home .cover-down,body.intro-running.exposing #replay-opening,body.intro-running.exposing #skip{animation:none!important}}
 
-/* Stage 01A / comparison B: actual full-height homepage plane rises from below.
-   The original SVG title stays on a slower, independent layer. */
+/* Stage 01A / B2: one shared rising plane with a restrained title counter-motion.
+   The exact same easing/distance keeps artwork registered to its background. */
 html[data-opening="rise"] body.intro-running #home{background-color:#172c3b}
 html[data-opening="rise"] body.intro-running #home .opening-curtain{
   z-index:2;background:radial-gradient(ellipse at 40% 15%,#ffffff0b,transparent 68%),var(--sky);
   -webkit-mask:none;mask:none;opacity:1;translate:0 100svh;
 }
-html[data-opening="rise"] body.intro-running.exposing #home .opening-curtain{
-  animation:cover-rise-plane 2180ms cubic-bezier(.48,.03,.18,1) both;
+html[data-opening="rise"] body.intro-running.exposing #home .opening-curtain,
+html[data-opening="rise"] body.intro-running.exposing #home .landscape{
+  animation:cover-rise-plane 2400ms cubic-bezier(.42,.03,.16,1) both;
 }
 @keyframes cover-rise-plane{from{translate:0 100svh}to{translate:0 0}}
 html[data-opening="rise"] body.intro-running.exposing #home .landscape{
   opacity:1;filter:none;transition:none!important;transform-origin:50% 100%;
-  animation:cover-rise-scene 2180ms cubic-bezier(.49,.02,.21,1) both;
+  animation-name:cover-rise-scene;
 }
-@keyframes cover-rise-scene{0%{translate:0 100svh;scale:1.045}100%{translate:0 0;scale:1}}
+@keyframes cover-rise-scene{from{translate:0 100svh}to{translate:0 0}}
+/* Type is stationary at the start and end, and briefly carried by the rising page.
+   Two zero-slope curves give the change of direction a smooth velocity. */
 html[data-opening="rise"] body.intro-running.exposing #home .lettering{
-  animation:cover-rise-type 2180ms cubic-bezier(.3,.1,.24,1) both;
+  animation:cover-rise-type 2400ms linear both;
 }
-@keyframes cover-rise-type{0%,100%{translate:0 0}38%{translate:0 -13px}}
+@keyframes cover-rise-type{
+  0%{translate:0 0;animation-timing-function:cubic-bezier(.4,0,.35,1)}
+  43%{translate:0 clamp(-22px,-2.8svh,-10px);animation-timing-function:cubic-bezier(.38,0,.22,1)}
+  100%{translate:0 0}
+}
+/* Controls emerge only after the plane has nearly landed. */
 html[data-opening="rise"] body.intro-running.exposing #menu-toggle,
 html[data-opening="rise"] body.intro-running.exposing #home .cover-down,
-html[data-opening="rise"] body.intro-running.exposing #replay-opening{animation-delay:1460ms}
-html[data-opening="rise"] body.intro-running.exposing #skip{animation-delay:1530ms}
+html[data-opening="rise"] body.intro-running.exposing #replay-opening{animation-delay:1700ms}
+html[data-opening="rise"] body.intro-running.exposing #skip{animation-delay:1720ms}
 @media(prefers-reduced-motion:reduce){
 html[data-opening="rise"] body.intro-running.exposing #home .opening-curtain,
 html[data-opening="rise"] body.intro-running.exposing #home .landscape,
