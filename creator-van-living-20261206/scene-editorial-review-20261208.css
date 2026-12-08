@@ -254,3 +254,28 @@ html[data-opening="rise"] body.intro-running #home .opening-curtain{
   background-image:url('home-paper-pigment.svg');background-size:280px 280px;
   opacity:.58;mix-blend-mode:soft-light;
 }
+
+/* 02A: editorial registration. Use the same optical margins, but allow each
+   original artwork to engage a different part of its chapter title. */
+#book .chapter{--editorial-edge:6.15%}
+#book .chapter:not(.about) .scene{width:min(100%,49svh)}
+#book .chapter.map .scene{width:min(100%,50svh)}
+#book .cv .work{left:var(--editorial-edge);top:42%;width:90%;--tilt:-4deg}
+#book .portfolio .work{left:3%;top:42.5%;width:94%;height:36%;--tilt:3deg}
+#book .map .work{left:48%;top:36.5%;width:44%;--tilt:-5deg}
+#book .sketch .work{left:var(--editorial-edge);top:38%;width:88%;--tilt:4deg}
+#book .cv .lettering,#book .sketch .lettering{z-index:4}
+#book .map .lettering{z-index:4}
+#book .about .lettering{z-index:4}
+#book .about .about-credit{left:var(--editorial-edge)}
+/* Print texture is carried through the chapters, without changing the palette
+   or applying image filters to original work. */
+#book .chapter::after{background-image:url('home-paper-pigment.svg');background-size:280px 280px;opacity:.46}
+@media(max-height:600px) and (orientation:landscape){
+  #book .chapter:not(.about) .scene,#book .chapter.map .scene{width:min(100%,145svh)}
+  #book .chapter:not(.about) .lettering{width:48%;left:0}
+  #book .cv .work{left:43%;top:23%;width:54%}
+  #book .portfolio .work{left:43%;top:24%;width:54%;height:58%}
+  #book .map .work{left:57%;top:9%;width:26%}
+  #book .sketch .work{left:43%;top:20%;width:54%}
+}
